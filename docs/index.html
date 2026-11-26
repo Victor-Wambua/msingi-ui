@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-msi-page>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Msingi UI: accessible web components</title>
+    <meta name="description" content="Zero-dependency, accessible-by-default web components with a design-token system. Native Custom Elements and Shadow DOM, no framework required." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved appearance before first paint so there is no flash
+      (() => {
+        try {
+          const s = JSON.parse(localStorage.getItem('msi-docs-appearance') || '{}');
+          const r = document.documentElement;
+          if (s.scheme === 'light' || s.scheme === 'dark') r.setAttribute('data-theme', s.scheme);
+          if (s.contrast) r.setAttribute('data-contrast', 'more');
+          if (s.brand && s.brand !== 'msingi') r.setAttribute('data-brand', s.brand);
+        } catch {
+          /* storage unavailable: use defaults */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="app"></div>
+    <div id="route-announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui">
+        Msingi UI is built from web components, so this documentation site needs JavaScript. The library itself
+        does not require a framework.
+      </p>
+    </noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

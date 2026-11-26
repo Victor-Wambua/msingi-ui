@@ -1,0 +1,129 @@
+{
+  "generated": "2026-11-26",
+  "entries": {
+    "button": {
+      "files": 3,
+      "min": 8976,
+      "gzip": 3226,
+      "brotli": 2768,
+      "marginalGzip": 1801
+    },
+    "calendar": {
+      "files": 3,
+      "min": 12781,
+      "gzip": 4832,
+      "brotli": 4238,
+      "marginalGzip": 3407
+    },
+    "combobox": {
+      "files": 5,
+      "min": 25470,
+      "gzip": 8029,
+      "brotli": 7115,
+      "marginalGzip": 6604
+    },
+    "data-table": {
+      "files": 3,
+      "min": 15157,
+      "gzip": 4905,
+      "brotli": 4333,
+      "marginalGzip": 3480
+    },
+    "date-field": {
+      "files": 7,
+      "min": 32402,
+      "gzip": 10356,
+      "brotli": 9232,
+      "marginalGzip": 8931
+    },
+    "dialog": {
+      "files": 4,
+      "min": 9215,
+      "gzip": 3527,
+      "brotli": 3067,
+      "marginalGzip": 2102
+    },
+    "disclosure": {
+      "files": 3,
+      "min": 6913,
+      "gzip": 2767,
+      "brotli": 2352,
+      "marginalGzip": 1342
+    },
+    "field": {
+      "files": 3,
+      "min": 11327,
+      "gzip": 3920,
+      "brotli": 3411,
+      "marginalGzip": 2495
+    },
+    "index": {
+      "files": 21,
+      "min": 109726,
+      "gzip": 28396,
+      "brotli": 24196
+    },
+    "menu": {
+      "files": 4,
+      "min": 12209,
+      "gzip": 4248,
+      "brotli": 3754,
+      "marginalGzip": 2823
+    },
+    "phone-field": {
+      "files": 6,
+      "min": 17864,
+      "gzip": 5762,
+      "brotli": 5051,
+      "marginalGzip": 4337
+    },
+    "phone": {
+      "files": 1,
+      "min": 3149,
+      "gzip": 1169,
+      "brotli": 1022,
+      "marginalGzip": 0
+    },
+    "select": {
+      "files": 5,
+      "min": 25375,
+      "gzip": 8008,
+      "brotli": 7108,
+      "marginalGzip": 6583
+    },
+    "tabs": {
+      "files": 3,
+      "min": 8495,
+      "gzip": 3022,
+      "brotli": 2624,
+      "marginalGzip": 1597
+    },
+    "toast": {
+      "files": 3,
+      "min": 10168,
+      "gzip": 3783,
+      "brotli": 3261,
+      "marginalGzip": 2358
+    },
+    "tooltip": {
+      "files": 4,
+      "min": 7682,
+      "gzip": 3036,
+      "brotli": 2637,
+      "marginalGzip": 1611
+    }
+  },
+  "shared": {
+    "core": {
+      "files": 1,
+      "min": 3066,
+      "gzip": 1425,
+      "brotli": 1185
+    }
+  },
+  "tokens": {
+    "min": 9971,
+    "gzip": 2395,
+    "brotli": 2015
+  }
+}
