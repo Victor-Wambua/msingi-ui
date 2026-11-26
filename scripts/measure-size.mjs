@@ -1,6 +1,6 @@
 // Measures what each entry really costs: the entry plus every chunk it imports, minified bytes,
 // gzip -9 and brotli -11. Writes dist/sizes.json. Nothing here is estimated.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
@@ -53,6 +53,8 @@ for (const [name, v] of Object.entries(result.entries)) {
   v.marginalGzip = Math.max(0, v.gzip - coreBytes.gzip);
 }
 writeFileSync(join(dist, 'sizes.json'), JSON.stringify(result, null, 2));
+mkdirSync('docs/src/generated', { recursive: true });
+writeFileSync('docs/src/generated/sizes.json', `${JSON.stringify(result, null, 2)}\n`);
 const kb = (n) => (n / 1024).toFixed(2);
 console.log('entry'.padEnd(14), 'min'.padStart(9), 'gzip'.padStart(8), 'brotli'.padStart(8));
 for (const [name, v] of Object.entries(result.entries).sort((a, b) => a[1].gzip - b[1].gzip)) {

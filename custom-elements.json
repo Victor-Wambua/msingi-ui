@@ -792,6 +792,10 @@
           "kind": "class",
           "name": "MsiPhoneField",
           "tagName": "msi-phone-field",
+          "superclass": {
+            "name": "MsiField",
+            "module": "src/components/field.ts"
+          },
           "customElement": true,
           "description": "A mobile number field for Kenya and a few neighbours. It accepts 0712 345 678, 712345678, +254 712 345 678 and 254712345678, shows a consistent format, and submits E.164 (+254712345678). Shape check only: it cannot know whether a number is assigned.",
           "attributes": [
@@ -897,14 +901,6 @@
               },
               "default": "'Country calling code'",
               "description": "Accessible name of the country picker."
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "string"
-              },
-              "default": "'tel'",
-              "description": "Forwarded to the input."
             }
           ],
           "members": [
@@ -1024,15 +1020,6 @@
               },
               "attribute": "country-label",
               "description": "Accessible name of the country picker."
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "type": {
-                "text": "string"
-              },
-              "attribute": "type",
-              "description": "Forwarded to the input."
             },
             {
               "kind": "field",

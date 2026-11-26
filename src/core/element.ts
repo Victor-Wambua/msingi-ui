@@ -36,6 +36,7 @@ export abstract class MsiElement extends HTMLElement {
   connectedCallback(): void {
     if (!this.ready) {
       this.ready = true;
+      this.#upgradeProperties();
       this.render();
     }
     this.connected();
@@ -43,6 +44,21 @@ export abstract class MsiElement extends HTMLElement {
 
   disconnectedCallback(): void {
     this.disconnected();
+  }
+
+  /**
+   * A property set on the element *before* it was upgraded (a script ran before the definition
+   * loaded) is an own data property that shadows our accessor. Re-apply it through the accessor.
+   */
+  #upgradeProperties(): void {
+    const proto = Object.getPrototypeOf(this) as object;
+    for (const key of Object.keys(this)) {
+      if (key in proto) {
+        const value = (this as Record<string, unknown>)[key];
+        delete (this as Record<string, unknown>)[key];
+        (this as Record<string, unknown>)[key] = value;
+      }
+    }
   }
 
   attributeChangedCallback(name: string, old: string | null, value: string | null): void {

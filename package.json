@@ -22,13 +22,10 @@
     "custom-elements.json"
   ],
   "customElements": "custom-elements.json",
-  "sideEffects": [
-    "**/*.js",
-    "**/*.css"
-  ],
+  "sideEffects": true,
   "scripts": {
-    "dev": "vite --config docs/vite.config.ts",
-    "build": "npm run build:lib",
+    "dev": "npm run build:lib && node scripts/prepare-docs.mjs && vite --config docs/vite.config.ts",
+    "build": "npm run build:all",
     "build:lib": "vite build && node scripts/build-tokens.mjs && tsc -p tsconfig.build.json && node scripts/manifest.mjs && node scripts/measure-size.mjs && node scripts/check-package.mjs",
     "build:docs": "node scripts/prepare-docs.mjs && vite build --config docs/vite.config.ts",
     "build:all": "npm run build:lib && npm run build:docs",
@@ -38,7 +35,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm test",
+    "stats": "node scripts/collect-stats.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
@@ -123,5 +121,8 @@
   },
   "types": "./dist/types/index.d.ts",
   "module": "./dist/index.js",
-  "main": "./dist/index.js"
+  "main": "./dist/index.js",
+  "engines": {
+    "node": ">=22"
+  }
 }

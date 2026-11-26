@@ -16,7 +16,10 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "paths": {
+      "@lib/*": ["./src/*"]
+    }
   },
   "include": ["src", "tests", "docs/src", "docs/vite.config.ts", "vite.config.ts", "vitest.config.ts", "meta"]
 }

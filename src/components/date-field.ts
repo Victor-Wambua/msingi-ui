@@ -154,7 +154,7 @@ export class MsiDateField extends MsiFormControl {
       el.setAttribute('role', 'spinbutton');
       el.setAttribute('aria-label', m[type]);
       el.placeholder = type === 'year' ? 'yyyy' : type === 'month' ? 'mm' : 'dd';
-      el.style.inlineSize = `${LIMITS[type].len}ch`;
+      el.style.inlineSize = `${LIMITS[type].len + 0.8}ch`;
       el.value = keep[type] ?? '';
       el.addEventListener('input', (e) => {
         e.stopPropagation(); // the host emits one input/change per *date* change, not per keystroke

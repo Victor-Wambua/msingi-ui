@@ -20,3 +20,15 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`package exports OK (${Object.keys(exportsMap).length} entries)`);
+
+// light-dark() must survive minification untouched (a down-levelled toggle hack breaks nested themes)
+import { readFileSync as read } from 'node:fs';
+
+const bad = readdirSync('dist/chunks')
+  .map((f) => `dist/chunks/${f}`)
+  .concat(['dist/tokens.min.css'])
+  .filter((f) => read(f, 'utf8').includes('--lightningcss-'));
+if (bad.length) {
+  console.error(`light-dark() was down-levelled in: ${bad.join(', ')}. Check cssTarget in vite.config.ts.`);
+  process.exit(1);
+}
