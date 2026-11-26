@@ -1,0 +1,81 @@
+.control {
+  align-items: center;
+}
+.group {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline: var(--msi-space-3);
+  min-inline-size: 0;
+}
+.sep {
+  color: var(--msi-text-muted);
+  user-select: none;
+}
+.seg {
+  all: unset;
+  box-sizing: content-box;
+  text-align: center;
+  padding: 2px 3px;
+  border-radius: var(--msi-radius-sm);
+  font-variant-numeric: tabular-nums;
+  caret-color: transparent;
+  cursor: text;
+}
+.seg::placeholder {
+  color: var(--msi-text-muted);
+  opacity: 1;
+}
+.seg:focus {
+  background: var(--msi-selected);
+  color: var(--msi-selected-text);
+  outline: 2px solid transparent;
+}
+.seg:focus::placeholder {
+  color: var(--msi-selected-text);
+}
+.cal-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  align-self: stretch;
+  color: var(--msi-text-muted);
+  cursor: pointer;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.cal-btn:hover {
+  color: var(--msi-text);
+  background: var(--msi-hover);
+}
+.cal-btn:focus-visible {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: -3px;
+}
+.cal-btn svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.cal-pop {
+  margin: 0;
+  padding: 0;
+  border: var(--msi-border-width) solid var(--msi-border-control);
+  border-radius: var(--msi-radius-lg);
+  box-shadow: var(--msi-shadow-3);
+  background: var(--msi-surface-raised);
+  overflow: hidden;
+  color: var(--msi-text);
+}
+.cal-pop:popover-open {
+  animation: in var(--msi-duration-fast) var(--msi-ease-out);
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

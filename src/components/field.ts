@@ -68,15 +68,14 @@ export class MsiField extends MsiFormControl {
   protected render(): void {
     const tag = this.hasAttribute('multiline') ? 'textarea' : 'input';
     this.root.innerHTML = this.chrome(
-      `<${tag} id="${this.ids.control}" part="input" aria-labelledby="${this.ids.label}"></${tag}>`,
+      `${this.controlPrefix()}<${tag} id="${this.ids.control}" part="input"></${tag}>`,
     );
     this.input = this.$<TextControl>(tag);
-    this.input.removeAttribute('aria-labelledby'); // the <label for> already names it
     this.input.value = this.#pending ?? this.getAttribute('value') ?? '';
     this.#pending = null;
     this.input.addEventListener('input', () => {
       this.#dirty = true;
-      this.afterValue(true);
+      this.afterValue();
     });
     this.input.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
     this.input.addEventListener('blur', () => {
@@ -89,22 +88,33 @@ export class MsiField extends MsiFormControl {
 
   /** Re-read every attribute. Cheap, and keeps render and update paths identical. */
   protected sync(): void {
+    const defaults: Record<string, string> = { type: 'text', ...this.defaultAttrs() };
     for (const a of FORWARD) {
-      const v = this.getAttribute(a);
+      const v = this.getAttribute(a) ?? defaults[a] ?? null;
       if (v === null) this.input.removeAttribute(a);
       else this.input.setAttribute(a, v);
     }
-    if (!this.hasAttribute('type') && this.input instanceof HTMLInputElement) this.input.type = 'text';
     this.input.required = this.required;
     this.input.disabled = this.disabled;
     this.syncChrome();
     this.afterValue();
   }
 
-  protected afterValue(typing = false): void {
+  protected afterValue(): void {
     this.internals.setFormValue(this.toFormValue(this.input.value));
-    if (typing && this.touched) this.refresh();
-    else if (!typing) this.refresh();
+    // Validity must always be current (a form can be submitted without a blur); whether the error
+    // is *shown* yet is decided inside refresh() from `touched`.
+    this.refresh();
+  }
+
+  /** Hook for subclasses: attribute defaults for the inner control (used when the host has none). */
+  protected defaultAttrs(): Record<string, string> {
+    return {};
+  }
+
+  /** Hook for subclasses: extra markup placed before the text control (e.g. a country picker). */
+  protected controlPrefix(): string {
+    return '';
   }
 
   /** Hook for subclasses: map the raw text to the submitted form value. */

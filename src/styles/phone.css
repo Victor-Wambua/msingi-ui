@@ -1,0 +1,15 @@
+.country {
+  flex: none;
+  max-inline-size: 7.5rem;
+  padding-block: var(--msi-space-2);
+  padding-inline: var(--msi-space-3) var(--msi-space-1);
+  border-inline-end: var(--msi-border-width) solid var(--msi-border);
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  cursor: pointer;
+  background: var(--msi-surface-sunken);
+}
+.country:focus-visible {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: -2px;
+}

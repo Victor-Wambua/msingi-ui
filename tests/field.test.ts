@@ -180,3 +180,16 @@ describe('msi-field: axe', () => {
     expect(v, formatViolations(v)).toEqual([]);
   });
 });
+
+describe('msi-field: submit without blur', () => {
+  it('keeps validity current while typing, so Enter-to-submit sees the right state', async () => {
+    const form = mount('<form><msi-field label="Email" type="email" name="e" required></msi-field></form>')
+      .firstElementChild as HTMLFormElement;
+    const el = form.firstElementChild as MsiField;
+    expect(form.checkValidity()).toBe(false);
+    inner(el).focus();
+    await userEvent.keyboard('a@b.co');
+    expect(form.checkValidity()).toBe(true);
+    expect(el.hasAttribute('invalid')).toBe(false);
+  });
+});
