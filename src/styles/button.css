@@ -1,0 +1,140 @@
+:host {
+  display: inline-block;
+  vertical-align: middle;
+}
+:host([block]) {
+  display: block;
+}
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--msi-space-2);
+  inline-size: 100%;
+  min-block-size: var(--msi-control-height-md);
+  padding-inline: var(--msi-space-4);
+  border: var(--msi-border-width) solid transparent;
+  border-radius: var(--msi-button-radius, var(--msi-radius-md));
+  font: inherit;
+  font-weight: var(--msi-weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--msi-primary-bg);
+  color: var(--msi-primary-fg);
+  transition:
+    background-color var(--msi-duration-fast),
+    border-color var(--msi-duration-fast),
+    transform var(--msi-duration-fast) var(--msi-ease-out);
+}
+.btn:hover {
+  background: var(--msi-primary-bg-hover);
+}
+.btn:active {
+  background: var(--msi-primary-bg-active);
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: var(--msi-focus-offset);
+}
+:host([variant="accent"]) .btn {
+  background: var(--msi-accent-bg);
+  color: var(--msi-accent-fg);
+}
+:host([variant="accent"]) .btn:hover {
+  background: var(--msi-accent-bg-hover);
+}
+:host([variant="accent"]) .btn:active {
+  background: var(--msi-accent-bg-active);
+}
+:host([variant="outline"]) .btn {
+  background: transparent;
+  color: var(--msi-text);
+  border-color: var(--msi-border-control);
+}
+:host([variant="outline"]) .btn:hover {
+  background: var(--msi-hover);
+  border-color: var(--msi-text);
+}
+:host([variant="ghost"]) .btn {
+  background: transparent;
+  color: var(--msi-text);
+}
+:host([variant="ghost"]) .btn:hover {
+  background: var(--msi-hover);
+}
+:host([variant="danger"]) .btn {
+  background: var(--msi-danger-bg-solid);
+  color: var(--msi-danger-fg);
+}
+:host([variant="danger"]) .btn:hover {
+  filter: brightness(1.08);
+}
+:host([size="sm"]) .btn {
+  min-block-size: var(--msi-control-height-sm);
+  padding-inline: var(--msi-space-3);
+  font-size: var(--msi-text-sm);
+}
+:host([size="lg"]) .btn {
+  min-block-size: var(--msi-control-height-lg);
+  padding-inline: var(--msi-space-6);
+  font-size: var(--msi-text-lg);
+}
+:host([icon-only]) .btn {
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+:host([icon-only]) {
+  inline-size: var(--msi-control-height-md);
+}
+:host([disabled]) .btn,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+.btn[aria-disabled="true"][aria-busy="true"] {
+  cursor: progress;
+}
+.spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+@media (forced-colors: active) {
+  .btn {
+    border-color: ButtonText;
+    forced-color-adjust: none;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    border-color: Highlight;
+    color: Highlight;
+  }
+  :host([disabled]) .btn {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  max-inline-size: 100%;
+}
+:host([disabled]) {
+  opacity: 0.62;
+}
+.field {
+  display: grid;
+  gap: var(--msi-space-1);
+}
+.label {
+  font-size: var(--msi-text-sm);
+  font-weight: var(--msi-weight-semibold);
+  color: var(--msi-text);
+  line-height: var(--msi-leading-snug);
+}
+.req {
+  color: var(--msi-danger);
+  font-weight: var(--msi-weight-bold);
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-block-size: var(--msi-control-height-md);
+  background: var(--msi-surface);
+  color: var(--msi-text);
+  border: var(--msi-border-width) solid var(--msi-border-control);
+  border-radius: var(--msi-radius-md);
+  transition:
+    border-color var(--msi-duration-fast),
+    box-shadow var(--msi-duration-fast);
+}
+.control:hover:not(:focus-within) {
+  border-color: var(--msi-text);
+}
+.control:focus-within {
+  border-color: var(--msi-focus);
+  box-shadow: 0 0 0 var(--msi-focus-width) var(--msi-focus-halo);
+  outline: var(--msi-focus-width) solid transparent;
+}
+:host([invalid]) .control {
+  border-color: var(--msi-danger);
+  border-width: 2px;
+}
+input,
+textarea,
+select {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding-block: var(--msi-space-2);
+  padding-inline: var(--msi-space-3);
+  border-radius: inherit;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+textarea {
+  resize: vertical;
+  min-block-size: 5rem;
+}
+::placeholder {
+  color: var(--msi-text-muted);
+  opacity: 1;
+}
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--msi-text-sm);
+  line-height: var(--msi-leading-snug);
+}
+.hint {
+  color: var(--msi-text-muted);
+}
+.hint:empty,
+.error:empty {
+  display: none;
+}
+.error {
+  display: flex;
+  gap: var(--msi-space-2);
+  align-items: flex-start;
+  color: var(--msi-danger);
+  font-weight: var(--msi-weight-medium);
+}
+.error svg {
+  margin-block-start: 0.2em;
+}
+@media (forced-colors: active) {
+  .control {
+    border-color: ButtonText;
+  }
+  :host([invalid]) .control {
+    border-style: dashed;
+  }
+}
