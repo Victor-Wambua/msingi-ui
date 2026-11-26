@@ -1,0 +1,376 @@
+/* Msingi UI design tokens.
+ *
+ * Three layers:
+ *   1. Brand scales   --msi-brand-*, --msi-accent-*   (override these to rebrand)
+ *   2. Semantic tokens --msi-bg, --msi-text, --msi-primary-bg, ...   (components read only these)
+ *   3. Scale tokens    type, space, radius, shadow, motion, sizing
+ *
+ * Light and dark are resolved with light-dark(), so they follow prefers-color-scheme
+ * automatically and can be forced on any subtree with data-theme="light|dark".
+ * High contrast follows prefers-contrast: more, or data-contrast="more".
+ * forced-colors: active maps everything to system colours.
+ */
+
+:root,
+[data-brand] {
+  color-scheme: light dark;
+
+  /* 1. Brand scales — default brand: navy + amber */
+  --msi-brand-50: #f2f4f8;
+  --msi-brand-100: #e3e7ef;
+  --msi-brand-200: #c5ccdb;
+  --msi-brand-300: #9aa6bf;
+  --msi-brand-400: #66769a;
+  --msi-brand-500: #3e4e75;
+  --msi-brand-600: #2a3b62;
+  --msi-brand-700: #1e2d50;
+  --msi-brand-800: #14213d;
+  --msi-brand-900: #0c1528;
+  --msi-brand-950: #070d1a;
+
+  --msi-accent-100: #ffebc2;
+  --msi-accent-200: #ffd88a;
+  --msi-accent-300: #fec252;
+  --msi-accent-400: #fdb02f;
+  --msi-accent-500: #fca311;
+  --msi-accent-600: #d98300;
+  --msi-accent-700: #a86300;
+  --msi-accent-800: #7a4800;
+}
+
+:root,
+[data-brand] {
+  /* 2. Semantic colour tokens: light-dark(light, dark) */
+  --msi-bg: light-dark(#fbfaf7, #090f1f);
+  --msi-surface: light-dark(#ffffff, #101936);
+  --msi-surface-raised: light-dark(#ffffff, #17224a);
+  --msi-surface-sunken: light-dark(#f2f0ea, #0c1329);
+  --msi-hover: light-dark(var(--msi-brand-50), #1a2650);
+  --msi-selected: light-dark(var(--msi-accent-100), #2a3560);
+  --msi-selected-text: light-dark(var(--msi-brand-900), #ffffff);
+
+  --msi-text: light-dark(var(--msi-brand-800), #eef0f7);
+  --msi-text-muted: light-dark(#4a5778, #aab4d0);
+  --msi-text-on-surface-sunken: light-dark(var(--msi-brand-800), #eef0f7);
+  --msi-link: light-dark(#1f4fb8, #8fb4ff);
+
+  --msi-border: light-dark(#d8d4ca, #2a3560);
+  --msi-border-control: light-dark(#6b7694, #8591b4);
+  --msi-border-width: 1px;
+
+  --msi-primary-bg: light-dark(var(--msi-brand-800), var(--msi-accent-500));
+  --msi-primary-bg-hover: light-dark(var(--msi-brand-700), var(--msi-accent-400));
+  --msi-primary-bg-active: light-dark(var(--msi-brand-900), var(--msi-accent-300));
+  --msi-primary-fg: light-dark(#ffffff, var(--msi-brand-900));
+
+  --msi-accent-bg: var(--msi-accent-500);
+  --msi-accent-bg-hover: var(--msi-accent-400);
+  --msi-accent-bg-active: var(--msi-accent-300);
+  --msi-accent-fg: var(--msi-brand-900);
+  --msi-accent-text: light-dark(var(--msi-accent-800), var(--msi-accent-300));
+
+  --msi-focus: light-dark(var(--msi-brand-800), var(--msi-accent-300));
+  --msi-focus-halo: light-dark(rgb(252 163 17 / 0.55), rgb(10 16 40 / 0.9));
+
+  --msi-danger: light-dark(#b42318, #ff9d92);
+  --msi-danger-bg: light-dark(#fef3f2, #3a1620);
+  --msi-danger-bg-solid: light-dark(#b42318, #ff9d92);
+  --msi-danger-fg: light-dark(#ffffff, #3a0d08);
+  --msi-success: light-dark(#17693f, #6fdca5);
+  --msi-success-bg: light-dark(#eaf7f0, #11301f);
+  --msi-info: light-dark(#1f4fb8, #8fb4ff);
+  --msi-info-bg: light-dark(#eef3fd, #172552);
+  --msi-warning: light-dark(#8a4b00, #ffd37a);
+  --msi-warning-bg: light-dark(#fff6e3, #3a2a08);
+
+  --msi-overlay: light-dark(rgb(12 21 40 / 0.55), rgb(2 5 14 / 0.72));
+  --msi-skeleton: light-dark(#ebe8e0, #1d2850);
+}
+
+/* 3. Scale tokens (do not vary by theme) */
+:root {
+  --msi-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    sans-serif;
+  --msi-font-display:
+    ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --msi-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --msi-text-xs: 0.75rem;
+  --msi-text-sm: 0.875rem;
+  --msi-text-md: 1rem;
+  --msi-text-lg: 1.125rem;
+  --msi-text-xl: 1.375rem;
+  --msi-text-2xl: 1.75rem;
+  --msi-text-3xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --msi-text-4xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --msi-text-5xl: clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem);
+  --msi-leading-tight: 1.15;
+  --msi-leading-snug: 1.35;
+  --msi-leading-normal: 1.55;
+  --msi-weight-regular: 400;
+  --msi-weight-medium: 500;
+  --msi-weight-semibold: 600;
+  --msi-weight-bold: 700;
+
+  --msi-space-1: 0.25rem;
+  --msi-space-2: 0.5rem;
+  --msi-space-3: 0.75rem;
+  --msi-space-4: 1rem;
+  --msi-space-5: 1.25rem;
+  --msi-space-6: 1.5rem;
+  --msi-space-8: 2rem;
+  --msi-space-10: 2.5rem;
+  --msi-space-12: 3rem;
+  --msi-space-16: 4rem;
+
+  --msi-radius-sm: 4px;
+  --msi-radius-md: 8px;
+  --msi-radius-lg: 14px;
+  --msi-radius-xl: 22px;
+  --msi-radius-full: 9999px;
+
+  --msi-shadow-1: 0 1px 2px rgb(12 21 40 / 0.08), 0 1px 1px rgb(12 21 40 / 0.04);
+  --msi-shadow-2: 0 4px 12px rgb(12 21 40 / 0.1), 0 1px 3px rgb(12 21 40 / 0.06);
+  --msi-shadow-3: 0 16px 40px rgb(12 21 40 / 0.18), 0 4px 10px rgb(12 21 40 / 0.08);
+
+  --msi-duration-fast: 120ms;
+  --msi-duration-base: 200ms;
+  --msi-duration-slow: 360ms;
+  --msi-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --msi-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --msi-control-height-sm: 2rem;
+  --msi-control-height-md: 2.5rem;
+  --msi-control-height-lg: 3rem;
+  --msi-focus-width: 3px;
+  --msi-focus-offset: 2px;
+  --msi-z-popup: 1000;
+}
+
+/* Bigger touch targets on coarse pointers */
+@media (pointer: coarse) {
+  :root {
+    --msi-control-height-sm: 2.5rem;
+    --msi-control-height-md: 2.75rem;
+    --msi-control-height-lg: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --msi-duration-fast: 0.01ms;
+    --msi-duration-base: 0.01ms;
+    --msi-duration-slow: 0.01ms;
+  }
+}
+
+/* Forced explicit scheme on any subtree */
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* High contrast: opt in with data-contrast="more" or the OS preference */
+@media (prefers-contrast: more) {
+  :root,
+  [data-brand] {
+    --msi-bg: light-dark(#ffffff, #000000);
+    --msi-surface: light-dark(#ffffff, #000000);
+    --msi-surface-raised: light-dark(#ffffff, #000000);
+    --msi-surface-sunken: light-dark(#ffffff, #000000);
+    --msi-hover: light-dark(#e8e8e8, #262626);
+    --msi-selected: light-dark(#ffd88a, #fec252);
+    --msi-selected-text: #000000;
+    --msi-text: light-dark(#000000, #ffffff);
+    --msi-text-muted: light-dark(#1a1a1a, #f2f2f2);
+    --msi-text-on-surface-sunken: light-dark(#000000, #ffffff);
+    --msi-link: light-dark(#0000d1, #9fc0ff);
+    --msi-border: light-dark(#000000, #ffffff);
+    --msi-border-control: light-dark(#000000, #ffffff);
+    --msi-border-width: 2px;
+    --msi-primary-bg: light-dark(#000000, #ffffff);
+    --msi-primary-bg-hover: light-dark(#262626, #e6e6e6);
+    --msi-primary-bg-active: light-dark(#404040, #cccccc);
+    --msi-primary-fg: light-dark(#ffffff, #000000);
+    --msi-accent-bg: #ffc247;
+    --msi-accent-bg-hover: #ffd078;
+    --msi-accent-bg-active: #ffe0a8;
+    --msi-accent-fg: #000000;
+    --msi-accent-text: light-dark(#5c3500, #ffd88a);
+    --msi-focus: light-dark(#0000d1, #ffd23f);
+    --msi-focus-halo: light-dark(#ffffff, #000000);
+    --msi-danger: light-dark(#9b0000, #ffb4ab);
+    --msi-danger-bg: light-dark(#ffffff, #000000);
+    --msi-danger-bg-solid: light-dark(#9b0000, #ffb4ab);
+    --msi-danger-fg: light-dark(#ffffff, #000000);
+    --msi-success: light-dark(#004d1f, #8cf0b4);
+    --msi-success-bg: light-dark(#ffffff, #000000);
+    --msi-info: light-dark(#0000d1, #9fc0ff);
+    --msi-info-bg: light-dark(#ffffff, #000000);
+    --msi-warning: light-dark(#5c3500, #ffd88a);
+    --msi-warning-bg: light-dark(#ffffff, #000000);
+    --msi-overlay: light-dark(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.85));
+    --msi-skeleton: light-dark(#d0d0d0, #333333);
+    --msi-focus-width: 4px;
+  }
+}
+
+[data-contrast="more"],
+:root[data-contrast="more"] {
+  --msi-bg: light-dark(#ffffff, #000000);
+  --msi-surface: light-dark(#ffffff, #000000);
+  --msi-surface-raised: light-dark(#ffffff, #000000);
+  --msi-surface-sunken: light-dark(#ffffff, #000000);
+  --msi-hover: light-dark(#e8e8e8, #262626);
+  --msi-selected: light-dark(#ffd88a, #fec252);
+  --msi-selected-text: #000000;
+  --msi-text: light-dark(#000000, #ffffff);
+  --msi-text-muted: light-dark(#1a1a1a, #f2f2f2);
+  --msi-text-on-surface-sunken: light-dark(#000000, #ffffff);
+  --msi-link: light-dark(#0000d1, #9fc0ff);
+  --msi-border: light-dark(#000000, #ffffff);
+  --msi-border-control: light-dark(#000000, #ffffff);
+  --msi-border-width: 2px;
+  --msi-primary-bg: light-dark(#000000, #ffffff);
+  --msi-primary-bg-hover: light-dark(#262626, #e6e6e6);
+  --msi-primary-bg-active: light-dark(#404040, #cccccc);
+  --msi-primary-fg: light-dark(#ffffff, #000000);
+  --msi-accent-bg: #ffc247;
+  --msi-accent-bg-hover: #ffd078;
+  --msi-accent-bg-active: #ffe0a8;
+  --msi-accent-fg: #000000;
+  --msi-accent-text: light-dark(#5c3500, #ffd88a);
+  --msi-focus: light-dark(#0000d1, #ffd23f);
+  --msi-focus-halo: light-dark(#ffffff, #000000);
+  --msi-danger: light-dark(#9b0000, #ffb4ab);
+  --msi-danger-bg: light-dark(#ffffff, #000000);
+  --msi-danger-bg-solid: light-dark(#9b0000, #ffb4ab);
+  --msi-danger-fg: light-dark(#ffffff, #000000);
+  --msi-success: light-dark(#004d1f, #8cf0b4);
+  --msi-success-bg: light-dark(#ffffff, #000000);
+  --msi-info: light-dark(#0000d1, #9fc0ff);
+  --msi-info-bg: light-dark(#ffffff, #000000);
+  --msi-warning: light-dark(#5c3500, #ffd88a);
+  --msi-warning-bg: light-dark(#ffffff, #000000);
+  --msi-overlay: light-dark(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.85));
+  --msi-skeleton: light-dark(#d0d0d0, #333333);
+  --msi-focus-width: 4px;
+}
+
+/* Forced colours (Windows High Contrast and similar): defer to the user's palette */
+@media (forced-colors: active) {
+  :root,
+  [data-brand] {
+    --msi-bg: Canvas;
+    --msi-surface: Canvas;
+    --msi-surface-raised: Canvas;
+    --msi-surface-sunken: Canvas;
+    --msi-hover: Canvas;
+    --msi-selected: Highlight;
+    --msi-selected-text: HighlightText;
+    --msi-text: CanvasText;
+    --msi-text-muted: CanvasText;
+    --msi-text-on-surface-sunken: CanvasText;
+    --msi-link: LinkText;
+    --msi-border: CanvasText;
+    --msi-border-control: ButtonText;
+    --msi-primary-bg: ButtonText;
+    --msi-primary-bg-hover: Highlight;
+    --msi-primary-bg-active: Highlight;
+    --msi-primary-fg: ButtonFace;
+    --msi-accent-bg: ButtonFace;
+    --msi-accent-bg-hover: ButtonFace;
+    --msi-accent-bg-active: ButtonFace;
+    --msi-accent-fg: ButtonText;
+    --msi-accent-text: CanvasText;
+    --msi-focus: Highlight;
+    --msi-focus-halo: Canvas;
+    --msi-danger: CanvasText;
+    --msi-danger-bg: Canvas;
+    --msi-danger-bg-solid: ButtonText;
+    --msi-danger-fg: ButtonFace;
+    --msi-success: CanvasText;
+    --msi-success-bg: Canvas;
+    --msi-info: CanvasText;
+    --msi-info-bg: Canvas;
+    --msi-warning: CanvasText;
+    --msi-warning-bg: Canvas;
+    --msi-overlay: Canvas;
+    --msi-skeleton: GrayText;
+    --msi-focus-width: 3px;
+    --msi-border-width: 2px;
+    --msi-shadow-1: none;
+    --msi-shadow-2: none;
+    --msi-shadow-3: none;
+  }
+}
+
+/* Optional brand presets. Each one is just a dozen overridden variables: copy one to rebrand. */
+[data-brand="savanna"] {
+  --msi-brand-50: #f0f5f1;
+  --msi-brand-100: #dbe8de;
+  --msi-brand-200: #b7d1bd;
+  --msi-brand-300: #8bb394;
+  --msi-brand-400: #5a9168;
+  --msi-brand-500: #3a7249;
+  --msi-brand-600: #2b5a38;
+  --msi-brand-700: #1f4529;
+  --msi-brand-800: #17381f;
+  --msi-brand-900: #0f2615;
+  --msi-brand-950: #08150b;
+  --msi-accent-100: #fde6dc;
+  --msi-accent-200: #f9c6b1;
+  --msi-accent-300: #f2a283;
+  --msi-accent-400: #ec845f;
+  --msi-accent-500: #e76f51;
+  --msi-accent-600: #c9502f;
+  --msi-accent-700: #9c3a1e;
+  --msi-accent-800: #7a2c14;
+}
+
+[data-brand="lagoon"] {
+  --msi-brand-50: #eef6f8;
+  --msi-brand-100: #d7eaee;
+  --msi-brand-200: #afd4dc;
+  --msi-brand-300: #7ab6c3;
+  --msi-brand-400: #3f93a6;
+  --msi-brand-500: #1f758a;
+  --msi-brand-600: #165c6e;
+  --msi-brand-700: #104857;
+  --msi-brand-800: #0b3c49;
+  --msi-brand-900: #07272f;
+  --msi-brand-950: #041a20;
+  --msi-accent-100: #ffe4e4;
+  --msi-accent-200: #ffc2c2;
+  --msi-accent-300: #ff9b9b;
+  --msi-accent-400: #ff7f7f;
+  --msi-accent-500: #ff6b6b;
+  --msi-accent-600: #e04848;
+  --msi-accent-700: #b42d2d;
+  --msi-accent-800: #8a1f1f;
+}
+
+[data-brand="plum"] {
+  --msi-brand-50: #f5f1fa;
+  --msi-brand-100: #e8def4;
+  --msi-brand-200: #d0bde8;
+  --msi-brand-300: #ae92d4;
+  --msi-brand-400: #8a66bb;
+  --msi-brand-500: #6c449f;
+  --msi-brand-600: #54317f;
+  --msi-brand-700: #412567;
+  --msi-brand-800: #2d1b4e;
+  --msi-brand-900: #1d1034;
+  --msi-brand-950: #110a20;
+  --msi-accent-100: #f3fbd2;
+  --msi-accent-200: #e6f5a0;
+  --msi-accent-300: #d6ec6c;
+  --msi-accent-400: #c6e043;
+  --msi-accent-500: #b8d62a;
+  --msi-accent-600: #94ae18;
+  --msi-accent-700: #6c8110;
+  --msi-accent-800: #4f5e0c;
+}
