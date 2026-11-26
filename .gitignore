@@ -1,0 +1,11 @@
+node_modules/
+dist/
+docs/dist/
+docs/public/lib/
+.vite/
+*.log
+.DS_Store
+coverage/
+.env
+test-results/
+.vitest/

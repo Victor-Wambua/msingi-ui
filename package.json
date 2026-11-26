@@ -1,0 +1,53 @@
+{
+  "name": "msingi-ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency, accessible-by-default web components with a design-token system.",
+  "license": "MIT",
+  "author": "Victor Wambua",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Victor-Wambua/msingi-ui.git"
+  },
+  "homepage": "https://victor-wambua.github.io/msingi-ui/",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "accessibility",
+    "design-tokens",
+    "a11y"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "**/*.js",
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --config docs/vite.config.ts",
+    "build": "npm run build:lib",
+    "build:lib": "vite build && node scripts/build-tokens.mjs && tsc -p tsconfig.build.json && node scripts/manifest.mjs && node scripts/measure-size.mjs",
+    "build:docs": "node scripts/prepare-docs.mjs && vite build --config docs/vite.config.ts",
+    "build:all": "npm run build:lib && npm run build:docs",
+    "preview": "vite preview --config docs/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}
