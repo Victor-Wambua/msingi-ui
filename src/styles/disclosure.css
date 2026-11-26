@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  border-block-end: var(--msi-border-width) solid var(--msi-border);
+}
+.head {
+  margin: 0;
+  font-size: inherit;
+}
+.trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msi-space-4);
+  inline-size: 100%;
+  min-block-size: var(--msi-control-height-lg);
+  padding-block: var(--msi-space-3);
+  padding-inline: var(--msi-space-2);
+  font-weight: var(--msi-weight-semibold);
+  font-size: var(--msi-text-md);
+  color: var(--msi-text);
+  cursor: pointer;
+  border-radius: var(--msi-radius-md);
+}
+.trigger:hover {
+  background: var(--msi-hover);
+}
+.trigger:focus-visible {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: -2px;
+}
+.chev {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--msi-text-muted);
+  transition: transform var(--msi-duration-base) var(--msi-ease-out);
+}
+:host([open]) .chev {
+  transform: rotate(180deg);
+}
+.panel[hidden="until-found"] {
+  display: block !important;
+}
+.inner {
+  padding: var(--msi-space-1) var(--msi-space-2) var(--msi-space-5);
+  color: var(--msi-text);
+}
+:host([disabled]) .trigger {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -1,0 +1,37 @@
+:host {
+  display: inline-block;
+}
+.bubble {
+  margin: 0;
+  padding: var(--msi-space-2) var(--msi-space-3);
+  max-inline-size: 20rem;
+  border: var(--msi-border-width) solid transparent;
+  border-radius: var(--msi-radius-md);
+  background: light-dark(var(--msi-brand-900), #eef0f7);
+  color: light-dark(#ffffff, var(--msi-brand-900));
+  font-size: var(--msi-text-sm);
+  line-height: var(--msi-leading-snug);
+  box-shadow: var(--msi-shadow-2);
+  pointer-events: auto;
+  overflow: visible;
+}
+.bubble:popover-open {
+  animation: in var(--msi-duration-fast) var(--msi-ease-out);
+}
+@keyframes in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-contrast: more) {
+  .bubble {
+    border-color: var(--msi-border);
+  }
+}
+@media (forced-colors: active) {
+  .bubble {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

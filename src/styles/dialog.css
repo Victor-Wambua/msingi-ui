@@ -1,0 +1,112 @@
+:host {
+  display: contents;
+}
+dialog {
+  padding: 0;
+  border: var(--msi-border-width) solid var(--msi-border);
+  border-radius: var(--msi-radius-lg);
+  background: var(--msi-surface-raised);
+  color: var(--msi-text);
+  box-shadow: var(--msi-shadow-3);
+  inline-size: min(var(--msi-dialog-width, 32rem), calc(100vw - 2rem));
+  max-inline-size: none;
+  max-block-size: min(90dvh, 44rem);
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  animation: pop var(--msi-duration-base) var(--msi-ease-out);
+}
+dialog::backdrop {
+  background: var(--msi-overlay);
+  backdrop-filter: blur(2px);
+  animation: fade var(--msi-duration-base) ease-out;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--msi-space-4);
+  padding: var(--msi-space-5) var(--msi-space-6) var(--msi-space-2);
+}
+h2 {
+  margin: 0;
+  font-family: var(--msi-font-display);
+  font-size: var(--msi-text-xl);
+  font-weight: var(--msi-weight-semibold);
+  line-height: var(--msi-leading-snug);
+  text-wrap: balance;
+}
+.close {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-block: -0.25rem;
+  margin-inline-end: -0.5rem;
+  border-radius: var(--msi-radius-md);
+  color: var(--msi-text-muted);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--msi-hover);
+  color: var(--msi-text);
+}
+.close:focus-visible {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: 1px;
+}
+.close svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.body {
+  padding: var(--msi-space-2) var(--msi-space-6) var(--msi-space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--msi-space-3);
+  padding: var(--msi-space-4) var(--msi-space-6);
+  background: var(--msi-surface-sunken);
+  border-block-start: var(--msi-border-width) solid var(--msi-border);
+}
+footer:not(:has(::slotted(*))) {
+  display: none;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 30rem) {
+  dialog {
+    margin-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    inline-size: 100vw;
+  }
+}
+@media (forced-colors: active) {
+  dialog {
+    border: 2px solid CanvasText;
+  }
+}

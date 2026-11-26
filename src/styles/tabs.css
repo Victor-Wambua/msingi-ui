@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+:host([orientation="vertical"]) {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--msi-space-6);
+}
+.list {
+  display: flex;
+  gap: var(--msi-space-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-block-end: var(--msi-border-width) solid var(--msi-border);
+}
+:host([orientation="vertical"]) .list {
+  flex-direction: column;
+  overflow: visible;
+  border-block-end: 0;
+  border-inline-end: var(--msi-border-width) solid var(--msi-border);
+}
+::slotted([role="tab"]) {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--msi-control-height-md);
+  padding-inline: var(--msi-space-4);
+  font-family: var(--msi-font-sans);
+  font-size: var(--msi-text-md);
+  font-weight: var(--msi-weight-medium);
+  color: var(--msi-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--msi-radius-md) var(--msi-radius-md) 0 0;
+}
+::slotted([role="tab"]:hover) {
+  color: var(--msi-text);
+  background: var(--msi-hover);
+}
+::slotted([role="tab"][aria-selected="true"]) {
+  color: var(--msi-text);
+  font-weight: var(--msi-weight-semibold);
+  box-shadow: inset 0 calc(var(--msi-border-width) * -3) 0 var(--msi-accent-500);
+}
+:host([orientation="vertical"]) ::slotted([role="tab"]) {
+  border-radius: var(--msi-radius-md) 0 0 var(--msi-radius-md);
+}
+:host([orientation="vertical"]) ::slotted([role="tab"][aria-selected="true"]) {
+  box-shadow: inset calc(var(--msi-border-width) * -3) 0 0 var(--msi-accent-500);
+}
+:host(:dir(rtl)[orientation="vertical"]) ::slotted([role="tab"][aria-selected="true"]) {
+  box-shadow: inset calc(var(--msi-border-width) * 3) 0 0 var(--msi-accent-500);
+}
+::slotted([role="tab"]:focus-visible) {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: -3px;
+}
+::slotted([role="tabpanel"]) {
+  display: block;
+  padding-block: var(--msi-space-4);
+}
+::slotted([role="tabpanel"][hidden]) {
+  display: none !important;
+}
+::slotted([role="tabpanel"]:focus-visible) {
+  outline: var(--msi-focus-width) solid var(--msi-focus);
+  outline-offset: 2px;
+  border-radius: var(--msi-radius-sm);
+}
+@media (forced-colors: active) {
+  ::slotted([role="tab"][aria-selected="true"]) {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+}
