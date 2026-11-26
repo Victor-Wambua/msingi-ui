@@ -15,7 +15,8 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true
   },
-  "include": ["src", "tests", "docs/src", "docs/vite.config.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "docs/src", "docs/vite.config.ts", "vite.config.ts", "vitest.config.ts", "meta"]
 }

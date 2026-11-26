@@ -1,0 +1,3605 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiButton",
+          "tagName": "msi-button",
+          "customElement": true,
+          "description": "A button that is a real <button> (or <a href>) inside the shadow root, so activation, focus and disabled behaviour are the browser's own. Form-associated: type=submit submits the owning form.",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'primary' | 'accent' | 'outline' | 'ghost' | 'danger'"
+              },
+              "default": "'primary'",
+              "description": "Visual style."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height. Targets are at least 24px and grow on coarse pointers."
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "default": "'button'",
+              "description": "Submit or reset the owning form."
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Renders an <a> instead of a <button>."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a spinner and sets aria-busy. The button stays focusable (aria-disabled) and ignores clicks."
+            },
+            {
+              "name": "block",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Full-width."
+            },
+            {
+              "name": "icon-only",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Square button. Provide aria-label."
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Forwarded to the inner button. aria-pressed, aria-expanded, aria-haspopup, aria-current, aria-checked, aria-describedby, aria-labelledby and aria-controls are forwarded too."
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target (only with href)."
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link rel (only with href)."
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link download (only with href)."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "'primary' | 'accent' | 'outline' | 'ghost' | 'danger'"
+              },
+              "attribute": "variant",
+              "description": "Visual style."
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "attribute": "size",
+              "description": "Control height. Targets are at least 24px and grow on coarse pointers."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "attribute": "type",
+              "description": "Submit or reset the owning form."
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "href",
+              "description": "Renders an <a> instead of a <button>."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the button."
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "loading",
+              "description": "Shows a spinner and sets aria-busy. The button stays focusable (aria-disabled) and ignores clicks."
+            },
+            {
+              "kind": "field",
+              "name": "block",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "block",
+              "description": "Full-width."
+            },
+            {
+              "kind": "field",
+              "name": "iconOnly",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "icon-only",
+              "description": "Square button. Provide aria-label."
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "aria-label",
+              "description": "Forwarded to the inner button. aria-pressed, aria-expanded, aria-haspopup, aria-current, aria-checked, aria-describedby, aria-labelledby and aria-controls are forwarded too."
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "target",
+              "description": "Link target (only with href)."
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "rel",
+              "description": "Link rel (only with href)."
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "download",
+              "description": "Link download (only with href)."
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "description": "The inner <button> or <a>."
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "type": {
+                "text": "MouseEvent"
+              },
+              "description": "Native click. Suppressed while disabled or loading."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Button label (text, optionally with an icon)."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "button",
+              "description": "The native button or link."
+            },
+            {
+              "name": "spinner",
+              "description": "The loading indicator."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--msi-button-radius",
+              "description": "Corner radius.",
+              "default": "var(--msi-radius-md)"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiButton",
+          "declaration": {
+            "name": "MsiButton",
+            "module": "src/components/button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-button",
+          "declaration": {
+            "name": "MsiButton",
+            "module": "src/components/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiField",
+          "tagName": "msi-field",
+          "customElement": true,
+          "description": "A labelled text control. Label, hint and error live in one shadow tree and are wired with for / aria-describedby. Form-associated through ElementInternals, so value and validity take part in native form submission and validation.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Value is required for form validation."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "'text'",
+              "description": "Input type: text, email, url, tel, password, number, search, date…"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Default value (like the native attribute). Use the value property for the current value."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Placeholder text. Never a substitute for the label."
+            },
+            {
+              "name": "multiline",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Render a <textarea>. Set before the element connects."
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Textarea rows."
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Read-only."
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum length."
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum length."
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              },
+              "description": "Regular expression the value must match."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum (number/date types)."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum (number/date types)."
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Step (number types)."
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Autocomplete token, for example email or given-name."
+            },
+            {
+              "name": "inputmode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Virtual keyboard hint."
+            },
+            {
+              "name": "spellcheck",
+              "type": {
+                "text": "string"
+              },
+              "description": "Spellcheck."
+            },
+            {
+              "name": "enterkeyhint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Enter key label hint."
+            },
+            {
+              "name": "autocapitalize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Autocapitalise hint."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "hint",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "name",
+              "description": "Form field name."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required",
+              "description": "Value is required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "type",
+              "description": "Input type: text, email, url, tel, password, number, search, date…"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Default value (like the native attribute). Use the value property for the current value."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "placeholder",
+              "description": "Placeholder text. Never a substitute for the label."
+            },
+            {
+              "kind": "field",
+              "name": "multiline",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "multiline",
+              "description": "Render a <textarea>. Set before the element connects."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "rows",
+              "description": "Textarea rows."
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "readonly",
+              "description": "Read-only."
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "minlength",
+              "description": "Minimum length."
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "maxlength",
+              "description": "Maximum length."
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "pattern",
+              "description": "Regular expression the value must match."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "min",
+              "description": "Minimum (number/date types)."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "max",
+              "description": "Maximum (number/date types)."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "step",
+              "description": "Step (number types)."
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "autocomplete",
+              "description": "Autocomplete token, for example email or given-name."
+            },
+            {
+              "kind": "field",
+              "name": "inputmode",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "inputmode",
+              "description": "Virtual keyboard hint."
+            },
+            {
+              "kind": "field",
+              "name": "spellcheck",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "spellcheck",
+              "description": "Spellcheck."
+            },
+            {
+              "kind": "field",
+              "name": "enterkeyhint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "enterkeyhint",
+              "description": "Enter key label hint."
+            },
+            {
+              "kind": "field",
+              "name": "autocapitalize",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "autocapitalize",
+              "description": "Autocapitalise hint."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Current value (string)."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "description": "ValidityState from ElementInternals."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "description": "Current validation message."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "description": "Reflects the value attribute."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "() => boolean: Same as a native control."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "() => boolean: Validates and shows the inline error."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "(message: string) => void: Set a custom error; an empty string clears it."
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "description": "() => void: Selects the text."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "description": "() => void: Focuses the inner input."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires as the value changes."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the value is committed."
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when a blocked submit finds this control invalid. The inline error is shown and focus moves to the first invalid control."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field",
+              "description": "The grid that holds label, control, hint and error."
+            },
+            {
+              "name": "label",
+              "description": "The <label> element."
+            },
+            {
+              "name": "control",
+              "description": "The bordered box around the input."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control."
+            },
+            {
+              "name": "error",
+              "description": "The error message (a polite live region)."
+            },
+            {
+              "name": "input",
+              "description": "The native <input> or <textarea>."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiField",
+          "declaration": {
+            "name": "MsiField",
+            "module": "src/components/field.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-field",
+          "declaration": {
+            "name": "MsiField",
+            "module": "src/components/field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/phone-field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiPhoneField",
+          "tagName": "msi-phone-field",
+          "customElement": true,
+          "description": "A mobile number field for Kenya and a few neighbours. It accepts 0712 345 678, 712345678, +254 712 345 678 and 254712345678, shows a consistent format, and submits E.164 (+254712345678). Shape check only: it cannot know whether a number is assigned.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Value is required for form validation."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Default value in any accepted format."
+            },
+            {
+              "name": "country",
+              "type": {
+                "text": "string"
+              },
+              "default": "'KE'",
+              "description": "Selected country code (KE, UG, TZ, RW, NG, GH, ZA)."
+            },
+            {
+              "name": "countries",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Comma-separated allowed countries. With two or more, a country picker is shown."
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'national' | 'international'"
+              },
+              "default": "'national'",
+              "description": "Display format once valid: 0712 345 678 or +254 712 345 678."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "example number",
+              "description": "Defaults to a fake example for the country."
+            },
+            {
+              "name": "invalid-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Override the built-in validation message."
+            },
+            {
+              "name": "country-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Country calling code'",
+              "description": "Accessible name of the country picker."
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "'tel'",
+              "description": "Forwarded to the input."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "hint",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "name",
+              "description": "Form field name."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required",
+              "description": "Value is required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Default value in any accepted format."
+            },
+            {
+              "kind": "field",
+              "name": "country",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "country",
+              "description": "Selected country code (KE, UG, TZ, RW, NG, GH, ZA)."
+            },
+            {
+              "kind": "field",
+              "name": "countries",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "countries",
+              "description": "Comma-separated allowed countries. With two or more, a country picker is shown."
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "'national' | 'international'"
+              },
+              "attribute": "format",
+              "description": "Display format once valid: 0712 345 678 or +254 712 345 678."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "placeholder",
+              "description": "Defaults to a fake example for the country."
+            },
+            {
+              "kind": "field",
+              "name": "invalidMessage",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "invalid-message",
+              "description": "Override the built-in validation message."
+            },
+            {
+              "kind": "field",
+              "name": "countryLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "country-label",
+              "description": "Accessible name of the country picker."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "type",
+              "description": "Forwarded to the input."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Current value (string)."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "description": "ValidityState from ElementInternals."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "description": "Current validation message."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "E.164 string when the number is valid, otherwise the raw text."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "() => boolean: Same as a native control."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "() => boolean: Validates and shows the inline error."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "(message: string) => void: Set a custom error; an empty string clears it."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires as the value changes."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the value is committed."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field",
+              "description": "The grid that holds label, control, hint and error."
+            },
+            {
+              "name": "label",
+              "description": "The <label> element."
+            },
+            {
+              "name": "control",
+              "description": "The bordered box around the input."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control."
+            },
+            {
+              "name": "error",
+              "description": "The error message (a polite live region)."
+            },
+            {
+              "name": "input",
+              "description": "The native <input>."
+            },
+            {
+              "name": "country",
+              "description": "The country <select> (only with several countries)."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiPhoneField",
+          "declaration": {
+            "name": "MsiPhoneField",
+            "module": "src/components/phone-field.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-phone-field",
+          "declaration": {
+            "name": "MsiPhoneField",
+            "module": "src/components/phone-field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiSelect",
+          "tagName": "msi-select",
+          "customElement": true,
+          "description": "A select-only combobox: a focusable button-like control that opens a listbox. Options come from <option>/<optgroup> children or the options property. Supports typeahead and the full APG keyboard model.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Value is required for form validation."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Initially selected option value."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shown when nothing is selected."
+            },
+            {
+              "name": "required-message",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Choose an option.'",
+              "description": "Message when required and empty."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "hint",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "name",
+              "description": "Form field name."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required",
+              "description": "Value is required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Initially selected option value."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "placeholder",
+              "description": "Shown when nothing is selected."
+            },
+            {
+              "kind": "field",
+              "name": "requiredMessage",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "required-message",
+              "description": "Message when required and empty."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Current value (string)."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "description": "ValidityState from ElementInternals."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "description": "Current validation message."
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "description": "Array of { value, label, disabled?, group? }. Setting it replaces the <option> children."
+            },
+            {
+              "kind": "field",
+              "name": "selectedOption",
+              "description": "The selected option object, or null."
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "description": "Whether the listbox is open."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "() => boolean: Same as a native control."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "() => boolean: Validates and shows the inline error."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "(message: string) => void: Set a custom error; an empty string clears it."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires as the value changes."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the value is committed."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "<option> and <optgroup> elements (not rendered; read as data)."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "field",
+              "description": "The grid that holds label, control, hint and error."
+            },
+            {
+              "name": "label",
+              "description": "The <label> element."
+            },
+            {
+              "name": "control",
+              "description": "The bordered box around the input."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control."
+            },
+            {
+              "name": "error",
+              "description": "The error message (a polite live region)."
+            },
+            {
+              "name": "trigger",
+              "description": "The combobox element."
+            },
+            {
+              "name": "value",
+              "description": "The selected label or placeholder."
+            },
+            {
+              "name": "popup",
+              "description": "The popover that holds the list."
+            },
+            {
+              "name": "listbox",
+              "description": "The role=listbox element."
+            },
+            {
+              "name": "message",
+              "description": "Empty or loading message."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiSelect",
+          "declaration": {
+            "name": "MsiSelect",
+            "module": "src/components/select.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-select",
+          "declaration": {
+            "name": "MsiSelect",
+            "module": "src/components/select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/combobox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiCombobox",
+          "tagName": "msi-combobox",
+          "customElement": true,
+          "description": "An editable combobox with list autocomplete. Type to filter, or set loadOptions for server-side search: debounced, abortable, with announced loading, empty and error states.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Value is required for form validation."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Initially selected option value."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Placeholder."
+            },
+            {
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "default": "200",
+              "description": "Milliseconds to wait after typing before calling loadOptions."
+            },
+            {
+              "name": "min-chars",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Minimum characters before loadOptions runs."
+            },
+            {
+              "name": "required-message",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Choose an option.'",
+              "description": "Message when required and empty."
+            },
+            {
+              "name": "loading-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Loading…'",
+              "description": "Loading message."
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'No results found'",
+              "description": "Empty message."
+            },
+            {
+              "name": "error-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Could not load options'",
+              "description": "Error message."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "hint",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "name",
+              "description": "Form field name."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required",
+              "description": "Value is required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Initially selected option value."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "placeholder",
+              "description": "Placeholder."
+            },
+            {
+              "kind": "field",
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "debounce",
+              "description": "Milliseconds to wait after typing before calling loadOptions."
+            },
+            {
+              "kind": "field",
+              "name": "minChars",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "min-chars",
+              "description": "Minimum characters before loadOptions runs."
+            },
+            {
+              "kind": "field",
+              "name": "requiredMessage",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "required-message",
+              "description": "Message when required and empty."
+            },
+            {
+              "kind": "field",
+              "name": "loadingText",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "loading-text",
+              "description": "Loading message."
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "empty-text",
+              "description": "Empty message."
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error-text",
+              "description": "Error message."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Current value (string)."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "description": "ValidityState from ElementInternals."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "description": "Current validation message."
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "description": "Array of { value, label, disabled?, group? }."
+            },
+            {
+              "kind": "field",
+              "name": "loadOptions",
+              "description": "async (query, { signal }) => options[]. Called after the debounce; the previous request is aborted."
+            },
+            {
+              "kind": "field",
+              "name": "selectedOption",
+              "description": "The selected option object, or null."
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "description": "Whether the listbox is open."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "() => boolean: Same as a native control."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "() => boolean: Validates and shows the inline error."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "(message: string) => void: Set a custom error; an empty string clears it."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires as the value changes."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the value is committed."
+            },
+            {
+              "name": "msi-query",
+              "type": {
+                "text": "CustomEvent<{ query: string }>"
+              },
+              "description": "Fires as the user types, for hosts that prefer to set options themselves."
+            },
+            {
+              "name": "msi-load-error",
+              "type": {
+                "text": "CustomEvent<{ error }>"
+              },
+              "description": "loadOptions rejected."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "<option> and <optgroup> elements (read as data)."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "field",
+              "description": "The grid that holds label, control, hint and error."
+            },
+            {
+              "name": "label",
+              "description": "The <label> element."
+            },
+            {
+              "name": "control",
+              "description": "The bordered box around the input."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control."
+            },
+            {
+              "name": "error",
+              "description": "The error message (a polite live region)."
+            },
+            {
+              "name": "input",
+              "description": "The combobox <input>."
+            },
+            {
+              "name": "toggle",
+              "description": "The show-options button (not in the tab order, per APG)."
+            },
+            {
+              "name": "popup",
+              "description": "The popover that holds the list."
+            },
+            {
+              "name": "listbox",
+              "description": "The role=listbox element."
+            },
+            {
+              "name": "message",
+              "description": "Empty, loading or error message."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiCombobox",
+          "declaration": {
+            "name": "MsiCombobox",
+            "module": "src/components/combobox.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-combobox",
+          "declaration": {
+            "name": "MsiCombobox",
+            "module": "src/components/combobox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/date-field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiDateField",
+          "tagName": "msi-date-field",
+          "customElement": true,
+          "description": "A segmented, locale-aware date input (day, month and year spin buttons in the locale's order) with an optional calendar popup built as an accessible grid. Value is an ISO date (YYYY-MM-DD).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Form field name."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Value is required for form validation."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Initial ISO date."
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "document lang",
+              "description": "BCP 47 tag. Decides field order, separators, month names and the first day of the week."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest allowed ISO date."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest allowed ISO date."
+            },
+            {
+              "name": "no-calendar",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hide the calendar button."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Visible label. Required: it names the control."
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "hint",
+              "description": "Help text. Linked with aria-describedby."
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "error",
+              "description": "Externally supplied error (for example from the server). Marks the control invalid and shows the message."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "name",
+              "description": "Form field name."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "required",
+              "description": "Value is required for form validation."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the control and excludes it from the form."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Initial ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "locale",
+              "description": "BCP 47 tag. Decides field order, separators, month names and the first day of the week."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "min",
+              "description": "Earliest allowed ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "max",
+              "description": "Latest allowed ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "noCalendar",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "no-calendar",
+              "description": "Hide the calendar button."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Current value (string)."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "description": "ValidityState from ElementInternals."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "description": "Current validation message."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "ISO date, or '' when empty or incomplete."
+            },
+            {
+              "kind": "field",
+              "name": "messages",
+              "description": "Partial<DateMessages> to translate or reword every built-in string."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "() => boolean: Same as a native control."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "() => boolean: Validates and shows the inline error."
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "(message: string) => void: Set a custom error; an empty string clears it."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires as the value changes."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the value is committed."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field",
+              "description": "The grid that holds label, control, hint and error."
+            },
+            {
+              "name": "label",
+              "description": "The <label> element."
+            },
+            {
+              "name": "control",
+              "description": "The bordered box around the input."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control."
+            },
+            {
+              "name": "error",
+              "description": "The error message (a polite live region)."
+            },
+            {
+              "name": "group",
+              "description": "The role=group that holds the segments."
+            },
+            {
+              "name": "segment",
+              "description": "Each spin button."
+            },
+            {
+              "name": "day",
+              "description": "The day segment."
+            },
+            {
+              "name": "month",
+              "description": "The month segment."
+            },
+            {
+              "name": "year",
+              "description": "The year segment."
+            },
+            {
+              "name": "calendar-button",
+              "description": "The button that opens the calendar."
+            },
+            {
+              "name": "popup",
+              "description": "The calendar popover."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiDateField",
+          "declaration": {
+            "name": "MsiDateField",
+            "module": "src/components/date-field.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-date-field",
+          "declaration": {
+            "name": "MsiDateField",
+            "module": "src/components/date-field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/calendar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiCalendar",
+          "tagName": "msi-calendar",
+          "customElement": true,
+          "description": "The calendar grid used by msi-date-field, usable on its own. One day is in the tab order at a time (roving tabindex); each day has a full-date accessible name.",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Selected ISO date."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest selectable ISO date."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest selectable ISO date."
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "document lang",
+              "description": "BCP 47 tag."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "value",
+              "description": "Selected ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "min",
+              "description": "Earliest selectable ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "max",
+              "description": "Latest selectable ISO date."
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "locale",
+              "description": "BCP 47 tag."
+            },
+            {
+              "kind": "field",
+              "name": "messages",
+              "description": "DateMessages overrides."
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "description": "(date?: string) => void: Show the month of a date and move the roving focus there."
+            },
+            {
+              "kind": "method",
+              "name": "focusDay",
+              "description": "() => void: Focus the current day button."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-date-select",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "A day was chosen."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "header",
+              "description": "Month navigation row."
+            },
+            {
+              "name": "prev",
+              "description": "Previous month button."
+            },
+            {
+              "name": "title",
+              "description": "Month and year heading (aria-live)."
+            },
+            {
+              "name": "next",
+              "description": "Next month button."
+            },
+            {
+              "name": "grid",
+              "description": "The table role=grid."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiCalendar",
+          "declaration": {
+            "name": "MsiCalendar",
+            "module": "src/components/calendar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-calendar",
+          "declaration": {
+            "name": "MsiCalendar",
+            "module": "src/components/calendar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiDialog",
+          "tagName": "msi-dialog",
+          "customElement": true,
+          "description": "A modal dialog on the native <dialog> element: top layer, inert background and Escape come from the browser. Added: a Tab loop that works through shadow roots, initial focus, focus return, light dismiss and scroll lock.",
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Open state. Reflects show()/close()."
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The dialog title (h2). Required: it names the dialog."
+            },
+            {
+              "name": "static-backdrop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Do not close on backdrop click."
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Close'",
+              "description": "Accessible name of the close button."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "open",
+              "description": "Open state. Reflects show()/close()."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "heading",
+              "description": "The dialog title (h2). Required: it names the dialog."
+            },
+            {
+              "kind": "field",
+              "name": "staticBackdrop",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "static-backdrop",
+              "description": "Do not close on backdrop click."
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "close-label",
+              "description": "Accessible name of the close button."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "description": "Whether the dialog is open."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "() => void: Opens the dialog as a modal and records the opener."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "description": "(returnValue?: string) => void: Closes and returns focus to the opener."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-open",
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The dialog opened."
+            },
+            {
+              "name": "msi-close",
+              "type": {
+                "text": "CustomEvent<{ returnValue: string }>"
+              },
+              "description": "The dialog closed."
+            },
+            {
+              "name": "msi-cancel",
+              "type": {
+                "text": "CustomEvent<{ reason }>"
+              },
+              "description": "Escape was pressed. Call preventDefault() to keep it open."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Dialog body."
+            },
+            {
+              "name": "footer",
+              "description": "Action buttons."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "dialog",
+              "description": "The native <dialog>."
+            },
+            {
+              "name": "panel",
+              "description": "Inner layout box."
+            },
+            {
+              "name": "header",
+              "description": "Heading row."
+            },
+            {
+              "name": "title",
+              "description": "The h2."
+            },
+            {
+              "name": "close",
+              "description": "The close button."
+            },
+            {
+              "name": "body",
+              "description": "Scrollable content."
+            },
+            {
+              "name": "footer",
+              "description": "Action row."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--msi-dialog-width",
+              "description": "Preferred width.",
+              "default": "32rem"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiDialog",
+          "declaration": {
+            "name": "MsiDialog",
+            "module": "src/components/dialog.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-dialog",
+          "declaration": {
+            "name": "MsiDialog",
+            "module": "src/components/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiTabs",
+          "tagName": "msi-tabs",
+          "customElement": true,
+          "description": "Tabs from plain markup: <button slot=\"tab\"> and <div slot=\"panel\"> pairs, matched by order. Roles, ids, aria-controls/aria-labelledby, roving tabindex and keyboard support are added for you.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tab list."
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "default": "'horizontal'",
+              "description": "Layout and arrow-key axis."
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "'auto' | 'manual'"
+              },
+              "default": "'auto'",
+              "description": "Auto selects on focus; manual needs Enter or Space."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Index of the selected tab."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Accessible name of the tab list."
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "attribute": "orientation",
+              "description": "Layout and arrow-key axis."
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "type": {
+                "text": "'auto' | 'manual'"
+              },
+              "attribute": "activation",
+              "description": "Auto selects on focus; manual needs Enter or Space."
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "selected",
+              "description": "Index of the selected tab."
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "description": "The tab elements."
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "description": "The panel elements."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-tab-change",
+              "type": {
+                "text": "CustomEvent<{ index, tab, panel }>"
+              },
+              "description": "The selected tab changed."
+            }
+          ],
+          "slots": [
+            {
+              "name": "tab",
+              "description": "Tab buttons."
+            },
+            {
+              "name": "panel",
+              "description": "Tab panels."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tablist",
+              "description": "The role=tablist wrapper."
+            },
+            {
+              "name": "panels",
+              "description": "Panel container."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiTabs",
+          "declaration": {
+            "name": "MsiTabs",
+            "module": "src/components/tabs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-tabs",
+          "declaration": {
+            "name": "MsiTabs",
+            "module": "src/components/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/disclosure.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiDisclosure",
+          "tagName": "msi-disclosure",
+          "customElement": true,
+          "description": "A heading that contains a button which shows or hides a panel. Collapsed content uses hidden=until-found, so browser find-in-page can reveal it.",
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Expanded state."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Prevents toggling."
+            },
+            {
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Heading level (aria-level)."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "open",
+              "description": "Expanded state."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Prevents toggling."
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "level",
+              "description": "Heading level (aria-level)."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "description": "The toggle button."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "description": "() => void: Toggles open."
+            },
+            {
+              "kind": "method",
+              "name": "focusTrigger",
+              "description": "() => void: Focuses the button."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "Open state changed."
+            }
+          ],
+          "slots": [
+            {
+              "name": "summary",
+              "description": "The visible title inside the button."
+            },
+            {
+              "name": "",
+              "description": "The collapsible content."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "heading",
+              "description": "The heading wrapper."
+            },
+            {
+              "name": "trigger",
+              "description": "The button."
+            },
+            {
+              "name": "panel",
+              "description": "The collapsible region."
+            }
+          ],
+          "cssProperties": []
+        },
+        {
+          "kind": "class",
+          "name": "MsiAccordion",
+          "tagName": "msi-accordion",
+          "customElement": true,
+          "description": "A group of msi-disclosure items. By default opening one closes the others.",
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allow several panels open at once."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "multiple",
+              "description": "Allow several panels open at once."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "description": "The disclosure children."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "msi-disclosure elements."
+            }
+          ],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiDisclosure",
+          "declaration": {
+            "name": "MsiDisclosure",
+            "module": "src/components/disclosure.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-disclosure",
+          "declaration": {
+            "name": "MsiDisclosure",
+            "module": "src/components/disclosure.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MsiAccordion",
+          "declaration": {
+            "name": "MsiAccordion",
+            "module": "src/components/disclosure.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-accordion",
+          "declaration": {
+            "name": "MsiAccordion",
+            "module": "src/components/disclosure.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiMenu",
+          "tagName": "msi-menu",
+          "customElement": true,
+          "description": "A menu button. Put <button>, <a href> or role=menuitemcheckbox/menuitemradio elements and <hr> separators inside; roles and roving focus are applied for you.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Trigger text (or use slot=\"trigger\")."
+            },
+            {
+              "name": "trigger-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "aria-label for an icon-only trigger."
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'bottom' | 'top'"
+              },
+              "default": "'bottom'",
+              "description": "Preferred side; flips when there is no room."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the trigger."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Trigger text (or use slot=\"trigger\")."
+            },
+            {
+              "kind": "field",
+              "name": "triggerLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "trigger-label",
+              "description": "aria-label for an icon-only trigger."
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "'bottom' | 'top'"
+              },
+              "attribute": "placement",
+              "description": "Preferred side; flips when there is no room."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "disabled",
+              "description": "Disables the trigger."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "description": "The trigger button."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "description": "The actionable items."
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "description": "Whether the menu is open."
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "description": "(where?: 'first' | 'last' | 'none') => void: Opens and focuses an item."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "description": "(returnFocus?: boolean) => void: Closes the menu."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-select",
+              "type": {
+                "text": "CustomEvent<{ item, value }>"
+              },
+              "description": "An item was activated. value is data-value or the item text."
+            },
+            {
+              "name": "msi-open",
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "Opened."
+            },
+            {
+              "name": "msi-close",
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "Closed."
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "Trigger content."
+            },
+            {
+              "name": "",
+              "description": "Menu items."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "trigger",
+              "description": "The trigger button."
+            },
+            {
+              "name": "menu",
+              "description": "The role=menu popover."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiMenu",
+          "declaration": {
+            "name": "MsiMenu",
+            "module": "src/components/menu.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-menu",
+          "declaration": {
+            "name": "MsiMenu",
+            "module": "src/components/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiToast",
+          "tagName": "msi-toast",
+          "customElement": true,
+          "description": "A toast region that manages announcements. It keeps a polite role=status region and an assertive role=alert region, inserts each toast into the right one, and pauses timers on hover, focus and when the tab is hidden.",
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "'bottom-end' | 'bottom-start' | 'bottom-center' | 'top-end' | 'top-start' | 'top-center'"
+              },
+              "default": "'bottom-end'",
+              "description": "Where the stack sits."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Notifications'",
+              "description": "Accessible name of the region."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Maximum visible toasts; older ones are dismissed."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "'bottom-end' | 'bottom-start' | 'bottom-center' | 'top-end' | 'top-start' | 'top-center'"
+              },
+              "attribute": "placement",
+              "description": "Where the stack sits."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Accessible name of the region."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "max",
+              "description": "Maximum visible toasts; older ones are dismissed."
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "description": "Number of toasts shown."
+            },
+            {
+              "kind": "field",
+              "name": "paused",
+              "description": "Whether timers are paused."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "(options: ToastOptions) => { id, dismiss() }: Show a toast. Options: title, message, variant, duration, action, dismissLabel."
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "description": "(id: string) => void: Dismiss one toast."
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "description": "() => void: Dismiss all."
+            },
+            {
+              "kind": "method",
+              "name": "MsiToast.show",
+              "description": "(options) => handle: Static: uses the first <msi-toast> on the page, creating one if needed."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-toast-dismiss",
+              "type": {
+                "text": "CustomEvent<{ id, reason }>"
+              },
+              "description": "A toast was removed (timeout, user, action, api, overflow, clear)."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "region",
+              "description": "The labelled landmark."
+            },
+            {
+              "name": "live-polite",
+              "description": "Polite live region."
+            },
+            {
+              "name": "live-assertive",
+              "description": "Assertive live region."
+            },
+            {
+              "name": "toast",
+              "description": "Each toast."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiToast",
+          "declaration": {
+            "name": "MsiToast",
+            "module": "src/components/toast.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-toast",
+          "declaration": {
+            "name": "MsiToast",
+            "module": "src/components/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiTooltip",
+          "tagName": "msi-tooltip",
+          "customElement": true,
+          "description": "A tooltip that meets WCAG 1.4.13: dismissible with Escape, hoverable, persistent. Linked to its trigger with aria-describedby. A tooltip describes; the trigger still needs its own accessible name.",
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Plain tooltip text. For rich content use slot=\"content\"."
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'bottom' | 'start' | 'end'"
+              },
+              "default": "'top'",
+              "description": "Preferred side; flips when there is no room."
+            },
+            {
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "default": "300",
+              "description": "Hover delay in ms. Focus shows it immediately."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "text",
+              "description": "Plain tooltip text. For rich content use slot=\"content\"."
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'bottom' | 'start' | 'end'"
+              },
+              "attribute": "placement",
+              "description": "Preferred side; flips when there is no room."
+            },
+            {
+              "kind": "field",
+              "name": "delay",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "delay",
+              "description": "Hover delay in ms. Focus shows it immediately."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "description": "The first child element."
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "description": "Whether it is showing."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "() => void: Show now."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "description": "() => void: Hide now."
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "The trigger (first element)."
+            },
+            {
+              "name": "content",
+              "description": "Tooltip content (role=tooltip, linked by aria-describedby)."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "bubble",
+              "description": "The tooltip box."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiTooltip",
+          "declaration": {
+            "name": "MsiTooltip",
+            "module": "src/components/tooltip.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-tooltip",
+          "declaration": {
+            "name": "MsiTooltip",
+            "module": "src/components/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/data-table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MsiDataTable",
+          "tagName": "msi-data-table",
+          "customElement": true,
+          "description": "A real <table> with sortable column headers (aria-sort, buttons in th), optional row selection with a tri-state select-all, live announcements, and a stacked card layout in narrow containers. Set columns and rows as properties.",
+          "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible table caption; also the accessible name."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name when there is no visible caption."
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Add a checkbox column."
+            },
+            {
+              "name": "row-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "'id'",
+              "description": "Row property used as the stable key."
+            },
+            {
+              "name": "sort-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Column key currently sorted."
+            },
+            {
+              "name": "sort-dir",
+              "type": {
+                "text": "'ascending' | 'descending'"
+              },
+              "default": "''",
+              "description": "Current direction."
+            },
+            {
+              "name": "manual-sort",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Do not sort rows; only reflect state and emit msi-sort (server-side sorting)."
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a loading row and sets aria-busy."
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'No records to show'",
+              "description": "Message when there are no rows."
+            },
+            {
+              "name": "loading-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Loading…'",
+              "description": "Loading message."
+            },
+            {
+              "name": "select-all-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Select all rows'",
+              "description": "Accessible name of the select-all checkbox."
+            },
+            {
+              "name": "select-row-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Select'",
+              "description": "Prefix of each row checkbox name."
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "document lang",
+              "description": "Collation locale for text sorting."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "caption",
+              "description": "Visible table caption; also the accessible name."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "label",
+              "description": "Accessible name when there is no visible caption."
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "selectable",
+              "description": "Add a checkbox column."
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "row-key",
+              "description": "Row property used as the stable key."
+            },
+            {
+              "kind": "field",
+              "name": "sortKey",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "sort-key",
+              "description": "Column key currently sorted."
+            },
+            {
+              "kind": "field",
+              "name": "sortDir",
+              "type": {
+                "text": "'ascending' | 'descending'"
+              },
+              "attribute": "sort-dir",
+              "description": "Current direction."
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "manual-sort",
+              "description": "Do not sort rows; only reflect state and emit msi-sort (server-side sorting)."
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "loading",
+              "description": "Shows a loading row and sets aria-busy."
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "empty-text",
+              "description": "Message when there are no rows."
+            },
+            {
+              "kind": "field",
+              "name": "loadingText",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "loading-text",
+              "description": "Loading message."
+            },
+            {
+              "kind": "field",
+              "name": "selectAllLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "select-all-label",
+              "description": "Accessible name of the select-all checkbox."
+            },
+            {
+              "kind": "field",
+              "name": "selectRowLabel",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "select-row-label",
+              "description": "Prefix of each row checkbox name."
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "locale",
+              "description": "Collation locale for text sorting."
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "description": "Array of { key, label, sortable?, align?, type?, format?(value,row) => string }."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "description": "Array of row objects."
+            },
+            {
+              "kind": "field",
+              "name": "selectedKeys",
+              "description": "Keys of selected rows (get/set)."
+            },
+            {
+              "kind": "field",
+              "name": "selectedRows",
+              "description": "Selected row objects."
+            }
+          ],
+          "events": [
+            {
+              "name": "msi-sort",
+              "type": {
+                "text": "CustomEvent<{ key, direction }>"
+              },
+              "description": "Sort changed (null when cleared)."
+            },
+            {
+              "name": "msi-selection-change",
+              "type": {
+                "text": "CustomEvent<{ keys, rows }>"
+              },
+              "description": "Selection changed."
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "sortbar",
+              "description": "The narrow-layout sort control."
+            },
+            {
+              "name": "sort-select",
+              "description": "Its <select>."
+            },
+            {
+              "name": "wrap",
+              "description": "Scroll container."
+            },
+            {
+              "name": "table",
+              "description": "The table."
+            },
+            {
+              "name": "caption",
+              "description": "The caption."
+            }
+          ],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MsiDataTable",
+          "declaration": {
+            "name": "MsiDataTable",
+            "module": "src/components/data-table.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "msi-data-table",
+          "declaration": {
+            "name": "MsiDataTable",
+            "module": "src/components/data-table.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

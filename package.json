@@ -29,7 +29,7 @@
   "scripts": {
     "dev": "vite --config docs/vite.config.ts",
     "build": "npm run build:lib",
-    "build:lib": "vite build && node scripts/build-tokens.mjs && tsc -p tsconfig.build.json && node scripts/manifest.mjs && node scripts/measure-size.mjs",
+    "build:lib": "vite build && node scripts/build-tokens.mjs && tsc -p tsconfig.build.json && node scripts/manifest.mjs && node scripts/measure-size.mjs && node scripts/check-package.mjs",
     "build:docs": "node scripts/prepare-docs.mjs && vite build --config docs/vite.config.ts",
     "build:all": "npm run build:lib && npm run build:docs",
     "preview": "vite preview --config docs/vite.config.ts",
@@ -50,5 +50,78 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.2"
-  }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/types/components/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./calendar": {
+      "types": "./dist/types/components/calendar.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./combobox": {
+      "types": "./dist/types/components/combobox.d.ts",
+      "import": "./dist/combobox.js"
+    },
+    "./data-table": {
+      "types": "./dist/types/components/data-table.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./date-field": {
+      "types": "./dist/types/components/date-field.d.ts",
+      "import": "./dist/date-field.js"
+    },
+    "./dialog": {
+      "types": "./dist/types/components/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
+    "./disclosure": {
+      "types": "./dist/types/components/disclosure.d.ts",
+      "import": "./dist/disclosure.js"
+    },
+    "./field": {
+      "types": "./dist/types/components/field.d.ts",
+      "import": "./dist/field.js"
+    },
+    "./menu": {
+      "types": "./dist/types/components/menu.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./phone": {
+      "types": "./dist/types/phone.d.ts",
+      "import": "./dist/phone.js"
+    },
+    "./phone-field": {
+      "types": "./dist/types/components/phone-field.d.ts",
+      "import": "./dist/phone-field.js"
+    },
+    "./select": {
+      "types": "./dist/types/components/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./tabs": {
+      "types": "./dist/types/components/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./toast": {
+      "types": "./dist/types/components/toast.d.ts",
+      "import": "./dist/toast.js"
+    },
+    "./tooltip": {
+      "types": "./dist/types/components/tooltip.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.min.css": "./dist/tokens.min.css",
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/types/index.d.ts",
+  "module": "./dist/index.js",
+  "main": "./dist/index.js"
 }

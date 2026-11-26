@@ -9,6 +9,8 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     setupFiles: ['tests/setup.ts'],
     testTimeout: 10_000,
+    // Real pointer and keyboard input is global to the page, so test files must not run in parallel
+    fileParallelism: false,
     api: { port: 4192, strictPort: false },
     browser: {
       enabled: true,

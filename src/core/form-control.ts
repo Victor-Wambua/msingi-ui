@@ -29,6 +29,7 @@ export abstract class MsiFormControl extends MsiElement {
   };
   protected touched = false;
   protected customMessage = '';
+  private warned = false;
 
   declare label: string;
   declare hint: string;
@@ -98,6 +99,10 @@ export abstract class MsiFormControl extends MsiElement {
 
   /** Write label/hint/required into the chrome. Call after attributes change. */
   protected syncChrome(): void {
+    if (!this.label && !this.warned) {
+      this.warned = true;
+      console.warn(`<${this.localName}> has no label attribute: the control has no accessible name.`, this);
+    }
     this.$('.label-text').textContent = this.label;
     this.$('.req').hidden = !this.required;
     this.$('.hint').textContent = this.hint;

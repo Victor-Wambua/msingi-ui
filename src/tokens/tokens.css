@@ -148,6 +148,15 @@
   --msi-z-popup: 1000;
 }
 
+/* Opt-in page defaults: add data-msi-page to <html> (or data-msi-surface to any region) so the page
+   background and text colour follow the theme. Components never paint the page behind them. */
+:where([data-msi-page], [data-msi-surface]) {
+  background: var(--msi-bg);
+  color: var(--msi-text);
+  font-family: var(--msi-font-sans);
+  line-height: var(--msi-leading-normal);
+}
+
 /* Bigger touch targets on coarse pointers */
 @media (pointer: coarse) {
   :root {

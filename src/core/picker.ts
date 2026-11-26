@@ -30,7 +30,7 @@ export abstract class MsiPicker extends MsiFormControl {
   declare minChars: number;
 
   /** Async hook: called with the typed query, returns the options to show. Abortable. */
-  loadOptions?: OptionLoader;
+  loadOptions: OptionLoader | undefined = undefined;
 
   #options: PickerOption[] = [];
   #view: PickerOption[] = [];
