@@ -165,6 +165,14 @@ There is no runtime configuration. Theming is CSS:
 | Page defaults   | `data-msi-page` on `<html>` applies background and text colour                               |
 | Component hooks | `--msi-button-radius`, `--msi-dialog-width`, and `::part()` names listed per element         |
 
+## Design notes
+
+- The docs home page uses ruled lists and tables rather than card grids: a definition list for the problem points, a figures table for the measurements, and a component index with the category as a column.
+- Docs text is 14px or larger. The `--msi-text-xs` token is 13px. Checkboxes in `msi-data-table` are 24px.
+- Under `forced-colors: active` the hero drops its fixed light-on-dark colours and the current-page highlight uses `Highlight` and `HighlightText`.
+- The 404 page (`docs/public/404.html`) is self-contained and works out the site root at run time, so its links work under `/msingi-ui/` and at any depth.
+- Narrow screens: the header nav wraps under the brand, code blocks scroll inside their own box, and the stacked data table keeps its caption on one line.
+
 ## Status and roadmap
 
 Portfolio build. The library and docs work, the tests pass, and the docs are deployed. It is **not published to npm**, not used by any real product, and not audited by a third party.
