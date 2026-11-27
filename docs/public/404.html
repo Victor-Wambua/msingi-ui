@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Msingi UI</title>
+    <meta name="description" content="This page does not exist. Go to the Msingi UI docs, the components, or the home page." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/msingi-ui/favicon.svg" type="image/svg+xml" />
+    <!--
+      GitHub Pages serves this file for any unknown address, at any depth, so nothing here may use a
+      relative path: styles are inline, and the script below works out the site root for the links.
+      The hrefs in the markup are the no-JavaScript fallback for the published /msingi-ui/ address.
+    -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fbfaf7, #090f1f);
+        --text: light-dark(#14213d, #eef0f7);
+        --muted: light-dark(#4a5778, #aab4d0);
+        --rule: light-dark(#d8d4ca, #2a3560);
+        --link: light-dark(#1f4fb8, #8fb4ff);
+        --accent: #fca311;
+        --accent-text: light-dark(#7a4800, #fec252);
+        --hover: light-dark(#f2f4f8, #1a2650);
+        --focus: light-dark(#14213d, #fec252);
+        --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      :root[data-contrast="more"] {
+        --bg: light-dark(#ffffff, #000000);
+        --text: light-dark(#000000, #ffffff);
+        --muted: light-dark(#1a1a1a, #f2f2f2);
+        --rule: light-dark(#000000, #ffffff);
+        --link: light-dark(#0000d1, #9fc0ff);
+        --accent-text: light-dark(#5c3500, #ffd88a);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
+        font: 1rem/1.55 var(--sans);
+      }
+      a {
+        color: var(--link);
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      header {
+        border-block-end: 1px solid var(--rule);
+      }
+      .bar,
+      main,
+      footer > div {
+        inline-size: 100%;
+        max-inline-size: 84rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+      .bar {
+        padding-block: 0.5rem;
+        min-block-size: 3.75rem;
+        display: flex;
+        align-items: center;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-block-size: 2.75rem;
+        color: var(--text);
+        text-decoration: none;
+        font: 700 1.375rem/1 var(--serif);
+        letter-spacing: -0.01em;
+      }
+      .brand svg {
+        inline-size: 2rem;
+        block-size: 2rem;
+      }
+      main {
+        flex: 1;
+        padding-block: 3rem 4rem;
+      }
+      .eyebrow {
+        margin: 0 0 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-text);
+      }
+      h1 {
+        margin: 0;
+        max-inline-size: 18ch;
+        font: 600 clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem) / 1.08 var(--serif);
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .lede {
+        max-inline-size: 42rem;
+        margin: 1.25rem 0 0;
+        font-size: 1.125rem;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      code {
+        padding: 0.1em 0.4em;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        font: 0.9em var(--mono);
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+      nav {
+        max-inline-size: 46rem;
+        margin-block-start: 2.5rem;
+      }
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-block-start: 2px solid var(--text);
+      }
+      nav li {
+        border-block-end: 1px solid var(--rule);
+      }
+      nav a {
+        display: grid;
+        gap: 0.25rem 1.5rem;
+        margin-inline: -0.5rem;
+        padding: 1rem 0.5rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav a:hover {
+        background: var(--hover);
+      }
+      nav .name {
+        font: 600 1.375rem/1.2 var(--serif);
+        text-decoration: underline 2px var(--accent);
+        text-underline-offset: 0.2em;
+      }
+      nav .what {
+        color: var(--muted);
+      }
+      @media (min-width: 40rem) {
+        nav a {
+          grid-template-columns: 11rem minmax(0, 1fr);
+          align-items: baseline;
+        }
+      }
+      footer {
+        padding-block: 2rem;
+        border-block-start: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      footer a {
+        display: inline-block;
+        padding-block: 0.4rem;
+      }
+      @media (forced-colors: active) {
+        nav a:hover {
+          outline: 1px solid Highlight;
+        }
+      }
+    </style>
+    <script>
+      // Same saved appearance as the docs, applied before first paint
+      (() => {
+        try {
+          const s = JSON.parse(localStorage.getItem('msi-docs-appearance') || '{}');
+          const r = document.documentElement;
+          if (s.scheme === 'light' || s.scheme === 'dark') r.setAttribute('data-theme', s.scheme);
+          if (s.contrast) r.setAttribute('data-contrast', 'more');
+        } catch {
+          /* storage unavailable: use the system setting */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/msingi-ui/" data-to="" aria-label="Msingi UI, home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#14213D"/><rect x="10" y="7" width="12" height="5" rx="1.5" fill="#FCA311"/><rect x="7" y="13.5" width="18" height="5" rx="1.5" fill="#FFFFFF"/><rect x="4" y="20" width="24" height="5" rx="1.5" fill="#FFFFFF" fill-opacity=".72"/></svg>
+          <span>Msingi</span>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <p class="eyebrow">Error 404</p>
+      <h1>This page does not exist</h1>
+      <p class="lede">
+        There is nothing at <code id="where">this address</code>. It may have moved, or the link may have a typo.
+        Pick one of these instead.
+      </p>
+      <nav aria-label="Where to go next">
+        <ul>
+          <li>
+            <a href="/msingi-ui/#/start" data-to="#/start"
+              ><span class="name">Docs</span><span class="what">Install, first component, tokens, accessibility and size.</span></a
+            >
+          </li>
+          <li>
+            <a href="/msingi-ui/#/c/button" data-to="#/c/button"
+              ><span class="name">Components</span><span class="what">Every element, with live examples, API and keyboard tables.</span></a
+            >
+          </li>
+          <li>
+            <a href="/msingi-ui/" data-to=""
+              ><span class="name">Home</span><span class="what">What Msingi is, and a sign-up form built from it.</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      <div>MIT licence · Portfolio build: sample data only, not published to npm</div>
+    </footer>
+    <script>
+      // The site lives at /<repo>/ on GitHub Pages and at / on a custom domain or a local server.
+      (() => {
+        const first = location.pathname.split('/')[1] || '';
+        const root = location.hostname.endsWith('.github.io') && first ? `/${first}/` : '/';
+        for (const a of document.querySelectorAll('[data-to]')) a.setAttribute('href', root + a.getAttribute('data-to'));
+        const icon = document.querySelector('link[rel="icon"]');
+        if (icon) icon.setAttribute('href', `${root}favicon.svg`);
+        const where = document.getElementById('where');
+        if (where) where.textContent = location.pathname + location.search;
+      })();
+    </script>
+  </body>
+</html>
