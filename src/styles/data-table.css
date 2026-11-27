@@ -107,8 +107,8 @@ tbody th {
   font-weight: var(--msi-weight-semibold);
 }
 input[type="checkbox"] {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   margin: 0;
   accent-color: var(--msi-primary-bg);
   cursor: pointer;
@@ -132,10 +132,13 @@ input[type="checkbox"]:focus-visible {
   font-size: var(--msi-text-sm);
 }
 .sortbar label {
+  flex: none;
   font-weight: var(--msi-weight-semibold);
+  white-space: nowrap;
 }
 .sortbar select {
   flex: 1;
+  min-inline-size: 0;
   min-block-size: var(--msi-control-height-md);
   padding-inline: var(--msi-space-2);
   font: inherit;
@@ -175,6 +178,7 @@ input[type="checkbox"]:focus-visible {
     clip-path: inset(50%);
   }
   caption {
+    display: block;
     padding-inline: 0;
   }
   tbody tr {

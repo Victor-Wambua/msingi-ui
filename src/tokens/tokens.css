@@ -96,7 +96,7 @@
     ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --msi-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --msi-text-xs: 0.75rem;
+  --msi-text-xs: 0.8125rem;
   --msi-text-sm: 0.875rem;
   --msi-text-md: 1rem;
   --msi-text-lg: 1.125rem;
