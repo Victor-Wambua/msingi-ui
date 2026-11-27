@@ -51,3 +51,14 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 export const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#14213D"/><rect x="10" y="7" width="12" height="5" rx="1.5" fill="#FCA311"/><rect x="7" y="13.5" width="18" height="5" rx="1.5" fill="#FFFFFF"/><rect x="4" y="20" width="24" height="5" rx="1.5" fill="#FFFFFF" fill-opacity=".72"/></svg>`;
+
+/** Code blocks that scroll sideways must be reachable by keyboard: give them a tab stop only while they overflow. */
+export function markScrollers(root: ParentNode): void {
+  for (const pre of root.querySelectorAll<HTMLElement>('.code pre')) {
+    if (pre.scrollWidth > pre.clientWidth + 1) {
+      pre.tabIndex = 0;
+    } else {
+      pre.removeAttribute('tabindex');
+    }
+  }
+}

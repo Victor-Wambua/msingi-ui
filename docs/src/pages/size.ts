@@ -25,12 +25,16 @@ export function renderSize(): { html: string; title: string; mount: (root: HTMLE
   <h1>What it costs to ship</h1>
   <p class="lede">Bandwidth is a feature. Metered mobile data and slow networks are the normal case for many users, so every component's weight is measured from the real build output and shown here.</p>
 
-  <div class="stats">
-    <div class="stat"><b>${kb(all.gzip)}</b><span>everything, gzip</span></div>
-    <div class="stat"><b>${kb(all.brotli)}</b><span>everything, brotli</span></div>
-    <div class="stat"><b>${kb(tokens.gzip)}</b><span>tokens.css, gzip</span></div>
-    <div class="stat"><b>${kb(core.gzip)}</b><span>shared core, gzip</span></div>
-  </div>
+  <table class="figures">
+    <caption class="sr-only">Headline sizes</caption>
+    <thead class="sr-only"><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Everything, gzip</th><td>${kb(all.gzip)}</td></tr>
+      <tr><th scope="row">Everything, brotli</th><td>${kb(all.brotli)}</td></tr>
+      <tr><th scope="row"><code>tokens.css</code>, gzip</th><td>${kb(tokens.gzip)}</td></tr>
+      <tr><th scope="row">Shared core, gzip</th><td>${kb(core.gzip)}</td></tr>
+    </tbody>
+  </table>
 
   <h2>Per entry point</h2>
   <p>Each bar is what <code>import 'msingi-ui/&lt;name&gt;'</code> costs on its own: that entry plus every chunk it imports, concatenated and compressed. The shared core (${kb(core.gzip)}) is counted in every row, so the rows overstate what you pay when you use several components together.</p>

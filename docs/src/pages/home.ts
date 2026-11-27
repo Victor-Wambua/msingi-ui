@@ -6,14 +6,19 @@ import { components } from './component';
 
 export function renderHome(): { html: string; title: string; mount: (root: HTMLElement) => void } {
   const all = (sizes.entries as Record<string, { gzip: number; brotli: number }>).index!;
-  const cards = components
+  const ORDER = ['Actions', 'Forms', 'Navigation', 'Overlays', 'Data'];
+  const rank = (g: string): number => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
+  const rows = [...components]
     .filter((c) => c.tag !== 'msi-calendar')
-    .map((c) => {
+    .sort((a, b) => rank(a.group) - rank(b.group))
+    .map((c, i, list) => {
       const s = (sizes.entries as Record<string, { gzip: number }>)[c.module];
-      return `<a class="card" href="#/c/${esc(c.tag.replace('msi-', ''))}">
-  <h3>&lt;${esc(c.tag)}&gt;</h3>
-  <p>${esc(c.summary.split('. ')[0] ?? c.summary)}.</p>
-  <div class="meta"><span>${esc(c.group)}</span><span>${s ? kb(s.gzip) : ''} gzip</span></div></a>`;
+      const first = i === 0 || list[i - 1]!.group !== c.group;
+      return `<tr${first ? ' class="group-start"' : ''}>
+  <th scope="row"><a href="#/c/${esc(c.tag.replace('msi-', ''))}"><code>&lt;${esc(c.tag)}&gt;</code></a></th>
+  <td class="cat">${esc(c.group)}</td>
+  <td class="what">${esc(c.summary.split('. ')[0] ?? c.summary)}.</td>
+  <td class="num">${s ? kb(s.gzip) : ''}</td></tr>`;
     })
     .join('');
 
@@ -21,7 +26,7 @@ export function renderHome(): { html: string; title: string; mount: (root: HTMLE
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-in">
     <div>
-      <p class="eyebrow" style="color:#ffd88a">Web components · zero dependencies</p>
+      <p class="eyebrow">Web components · zero dependencies</p>
       <h1 id="hero-h">Accessible by default. <em>Small</em> by design.</h1>
       <p class="lede">Msingi means “foundation” in Swahili. A library of native Custom Elements for the parts of a UI that teams most often get wrong: labelled inputs, keyboard-only dropdowns, dialogs that trap focus, toasts that nobody hears.</p>
       <div class="cta">
@@ -51,42 +56,55 @@ export function renderHome(): { html: string; title: string; mount: (root: HTMLE
   </div>
 </section>
 
-<section class="section" aria-labelledby="why">
-  <h2 id="why">The problem this solves</h2>
-  <p class="lede">Small teams and agencies ship interfaces that quietly exclude people: unlabelled inputs, dropdowns that only work with a mouse, modals that let focus escape. Building these correctly is slow, and heavy frameworks cost real money on metered mobile data.</p>
-  <div class="features">
-    <div class="feature"><h3>Keyboard first, by pattern</h3><p>Every component follows its WAI-ARIA Authoring Practices pattern. The keyboard behaviour is documented in a table and checked by automated tests driving a real browser.</p></div>
-    <div class="feature"><h3>Forms that behave</h3><p>Controls are form-associated through ElementInternals: native submission, native validation, <code>:invalid</code>, reset, and focus on the first error. Labels and errors are wired with <code>aria-describedby</code> in one shadow tree.</p></div>
-    <div class="feature"><h3>Small enough to ship</h3><p>The whole library is ${kb(all.gzip)} gzip (${kb(all.brotli)} brotli), measured. Import one component and pay for one component. No runtime dependencies.</p></div>
-    <div class="feature"><h3>One file to rebrand</h3><p>Colour, type, space, radius, shadow and motion are CSS custom properties. Override a dozen variables to change the brand. Dark, high-contrast and forced-colours themes come with it.</p></div>
+<section class="section split" aria-labelledby="why">
+  <div class="split-head">
+    <h2 id="why">The problem this solves</h2>
+    <p class="lede">Small teams and agencies ship interfaces that quietly exclude people: unlabelled inputs, dropdowns that only work with a mouse, modals that let focus escape. Building these correctly is slow, and heavy frameworks cost real money on metered mobile data.</p>
   </div>
+  <dl class="ledger">
+    <div><dt>Keyboard first, by pattern</dt><dd>Every component follows its WAI-ARIA Authoring Practices pattern. The keyboard behaviour is documented in a table and checked by automated tests driving a real browser.</dd></div>
+    <div><dt>Forms that behave</dt><dd>Controls are form-associated through ElementInternals: native submission, native validation, <code>:invalid</code>, reset, and focus on the first error. Labels and errors are wired with <code>aria-describedby</code> in one shadow tree.</dd></div>
+    <div><dt>Small enough to ship</dt><dd>The whole library is ${kb(all.gzip)} gzip (${kb(all.brotli)} brotli), measured. Import one component and pay for one component. No runtime dependencies.</dd></div>
+    <div><dt>One file to rebrand</dt><dd>Colour, type, space, radius, shadow and motion are CSS custom properties. Override a dozen variables to change the brand. Dark, high-contrast and forced-colours themes come with it.</dd></div>
+  </dl>
 </section>
 
-<section class="section" aria-labelledby="nums">
-  <h2 id="nums">Measured, not promised</h2>
-  <p class="lede">These numbers come from real runs, regenerated by the build.</p>
-  <div class="stats">
-    <div class="stat"><b>${components.length}</b><span>custom elements</span></div>
-    <div class="stat"><b>${kb(all.gzip)}</b><span>whole library, gzip</span></div>
-    <div class="stat"><b>${kb((sizes.tokens as { gzip: number }).gzip)}</b><span>design tokens, gzip</span></div>
-    <div class="stat"><b>0</b><span>runtime dependencies</span></div>
-    <div class="stat"><b>${stats.tests || '300+'}</b><span>browser tests (Chromium)</span></div>
-    <div class="stat"><b>${stats.themes}</b><span>theme × brand combos under axe</span></div>
-  </div>
-</section>
+<div class="section duo">
+  <section aria-labelledby="nums">
+    <h2 id="nums">Measured, not promised</h2>
+    <p class="lede">These numbers come from real runs, regenerated by the build.</p>
+    <table class="figures">
+      <caption class="sr-only">Measured figures for this build</caption>
+      <thead class="sr-only"><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Custom elements</th><td>${components.length}</td></tr>
+        <tr><th scope="row">Whole library, gzip</th><td>${kb(all.gzip)}</td></tr>
+        <tr><th scope="row">Design tokens, gzip</th><td>${kb((sizes.tokens as { gzip: number }).gzip)}</td></tr>
+        <tr><th scope="row">Runtime dependencies</th><td>0</td></tr>
+        <tr><th scope="row">Browser tests (Chromium)</th><td>${stats.tests || '300+'}</td></tr>
+        <tr><th scope="row">Theme and brand combinations under axe</th><td>${stats.themes}</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section aria-labelledby="honest">
+    <h2 id="honest">The honest part</h2>
+    <div class="callout">
+      <strong>Automated checks are not an accessibility audit.</strong>
+      <p>axe-core finds a fraction of real problems. This project runs it against every component state in sixteen theme combinations, and it passes. That proves there are no <em>detectable</em> failures. It does not prove a screen reader user can complete a task. The accessibility page lists exactly what was and was not tested by hand.</p>
+      <p class="more"><a href="#/a11y">Read what was and was not tested →</a></p>
+    </div>
+  </section>
+</div>
 
 <section class="section" aria-labelledby="comps">
   <h2 id="comps">Components</h2>
   <p class="lede">Each page has editable live examples, an accessibility check that runs on your edits, and the API, parts and keyboard tables.</p>
-  <div class="cards">${cards}</div>
-</section>
-
-<section class="section" aria-labelledby="honest">
-  <h2 id="honest">The honest part</h2>
-  <div class="callout">
-    <strong>Automated checks are not an accessibility audit.</strong>
-    axe-core finds a fraction of real problems. This project runs it against every component state in sixteen theme combinations, and it passes. That proves there are no <em>detectable</em> failures. It does not prove a screen reader user can complete a task. The accessibility page lists exactly what was and was not tested by hand.
-    <p style="margin-top:.5rem"><a href="#/a11y">Read what was and was not tested →</a></p>
+  <div class="index-wrap">
+    <table class="index">
+      <caption class="sr-only">Components, by category</caption>
+      <thead><tr><th scope="col">Element</th><th scope="col">Category</th><th scope="col">What it is</th><th scope="col" class="num">Gzip</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
   </div>
 </section>`;
 

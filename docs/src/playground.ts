@@ -47,7 +47,7 @@ function srcdoc(code: string, a: Appearance): string {
   ]
     .filter(Boolean)
     .join(' ');
-  return `<!doctype html><html ${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html ${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live preview</title>
 <link rel="stylesheet" href="${base('lib/tokens.css')}">
 <style>html,body{height:auto}body{margin:0;padding:20px;display:block}.stack{display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style>
 <script type="module" src="${base('lib/index.js')}"></script>
@@ -74,7 +74,7 @@ export function createPlayground(ex: Example, id = `pg-${++counter}`): HTMLEleme
     <p class="pg-error" role="alert" hidden></p>
   </div>
 </div>
-<msi-disclosure class="pg-a11y" level="4"><span slot="summary" class="summary-row">Accessibility checks <span class="badge" data-state="run">Running…</span></span>
+<msi-disclosure class="pg-a11y" level="4"><span slot="summary" class="summary-row">Accessibility checks<span class="sr-only"> for ${esc(ex.title)}</span> <span class="badge" data-state="run">Running…</span></span>
   <div class="a11y-body" aria-live="off"></div></msi-disclosure>
 <div class="sr-only" role="status" aria-live="polite" data-status></div>`,
   );

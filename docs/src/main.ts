@@ -8,7 +8,7 @@ import { renderHome } from './pages/home';
 import { renderSize } from './pages/size';
 import { renderStart } from './pages/start';
 import { renderTokens } from './pages/tokens';
-import { esc, LOGO } from './util';
+import { esc, LOGO, markScrollers } from './util';
 
 apply();
 
@@ -22,19 +22,29 @@ const GUIDES: [string, string][] = [
 ];
 const groups = [...new Set(components.map((c) => c.group))];
 
-const sideNav = `<h2>Guides</h2><div class="side-nav">${GUIDES.map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join('')}</div>
-${groups
-  .map(
-    (g) =>
-      `<h2>${esc(g)}</h2><div class="side-nav">${components
-        .filter((c) => c.group === g)
-        .map(
-          (c) =>
-            `<a href="#/c/${c.tag.replace('msi-', '')}" data-route="c/${c.tag.replace('msi-', '')}">${esc(c.tag)}</a>`,
-        )
-        .join('')}</div>`,
-  )
-  .join('')}`;
+const groupNav = (id: string, label: string, links: string): string =>
+  `<p class="side-h" id="sn-${id}">${esc(label)}</p><div class="side-nav" role="group" aria-labelledby="sn-${id}">${links}</div>`;
+const sideNav =
+  groupNav(
+    'guides',
+    'Guides',
+    GUIDES.map(([r, l]) => `<a href="#/${r}" data-route="${r}">${l}</a>`).join(''),
+  ) +
+  groups
+    .map((g) =>
+      groupNav(
+        g.toLowerCase(),
+        g,
+        components
+          .filter((c) => c.group === g)
+          .map(
+            (c) =>
+              `<a href="#/c/${c.tag.replace('msi-', '')}" data-route="c/${c.tag.replace('msi-', '')}">${esc(c.tag)}</a>`,
+          )
+          .join(''),
+      ),
+    )
+    .join('');
 
 const a = getAppearance();
 document.querySelector('#app')!.innerHTML = `
@@ -107,14 +117,15 @@ function route(): void {
   const path = location.hash.replace(/^#/, '') || '/';
   for (const d of main.querySelectorAll<HTMLElement & { dispose?: () => void }>('.pg')) d.dispose?.();
   const page = resolve(path) ?? {
-    html: `<article class="page"><h1>Not found</h1><p>There is no page at <code>${esc(path)}</code>. <a href="#/">Go home</a>.</p></article>`,
-    title: 'Not found',
+    html: `<article class="page"><p class="eyebrow">Not found</p><h1>This page does not exist</h1><p class="lede">There is no page at <code>${esc(path)}</code>. It may have moved, or the link may have a typo.</p><p>Try the <a href="#/start">docs</a>, the <a href="#/c/button">components</a>, or go back <a href="#/">home</a>.</p></article>`,
+    title: 'Page not found',
     mount() {},
   };
   main.innerHTML = page.html;
   document.body.dataset.page = path === '/' ? 'home' : 'doc';
   document.title = path === '/' ? page.title : `${page.title} · Msingi UI`;
   page.mount(main);
+  markScrollers(main);
 
   const current = path.replace(/^\//, '');
   for (const link of document.querySelectorAll<HTMLElement>('[data-route], [data-route-prefix]')) {
@@ -133,5 +144,12 @@ function route(): void {
   }
   first = false;
 }
+// The skip link must not touch the hash: the hash is the route
+document.querySelector('.skip')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  main.focus();
+  main.scrollIntoView();
+});
 addEventListener('hashchange', route);
+addEventListener('resize', () => markScrollers(main));
 route();

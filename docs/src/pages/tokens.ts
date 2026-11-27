@@ -29,7 +29,7 @@ const SEMANTIC: [string, string][] = [
 ];
 
 const swatch = (token: string, label: string): string =>
-  `<div style="background:var(${token});color:var(--msi-brand-${label.startsWith('9') || label.startsWith('8') || label.startsWith('7') || label.startsWith('6') || label.startsWith('5') ? '50' : '900'})" data-token="${token}">${label}</div>`;
+  `<div style="background:var(${token});color:${/^(5|6|7|8|9)/.test(label) ? 'var(--msi-brand-50)' : label === '400' ? '#000' : 'var(--msi-brand-900)'}" data-token="${token}">${label}</div>`;
 
 export function renderTokens(): { html: string; title: string; mount: (root: HTMLElement) => void } {
   const html = `<article class="page prose">
@@ -40,7 +40,7 @@ export function renderTokens(): { html: string; title: string; mount: (root: HTM
   <h2>1. Brand scales</h2>
   <p>Override these to rebrand. Navy and amber are the defaults; the appearance menu in the header switches between four presets, each of which is just a block of these variables.</p>
   <div class="scale" role="img" aria-label="Brand scale, 50 to 950">${BRAND.map((n) => swatch(`--msi-brand-${n}`, String(n))).join('')}</div>
-  <div class="scale" role="img" aria-label="Accent scale, 100 to 800">${ACCENT.map((n) => `<div style="background:var(--msi-accent-${n});color:${n >= 500 ? '#fff' : '#111'}">${n}</div>`).join('')}</div>
+  <div class="scale" role="img" aria-label="Accent scale, 100 to 800">${ACCENT.map((n) => `<div style="background:var(--msi-accent-${n});color:${n >= 700 ? '#fff' : '#111'}">${n}</div>`).join('')}</div>
 
   <h2>2. Semantic tokens</h2>
   <p>These resolve differently per theme using <code>light-dark()</code>. The values shown are live for the theme currently selected in the header.</p>
@@ -77,12 +77,12 @@ export function renderTokens(): { html: string; title: string; mount: (root: HTM
   <p><code>--msi-duration-fast</code> 120ms, <code>--msi-duration-base</code> 200ms, <code>--msi-duration-slow</code> 360ms. Under <code>prefers-reduced-motion: reduce</code> all three become 0.01ms, and every animation in the library is driven by them.</p>
 
   <h2>Themes</h2>
-  <div class="features">
-    <div class="feature"><h3>Light and dark</h3><p><code>prefers-color-scheme</code> works with no setup. Force a scheme on any subtree with <code>data-theme="light"</code> or <code>"dark"</code>; because the tokens use <code>light-dark()</code>, nested themes just work.</p></div>
-    <div class="feature"><h3>High contrast</h3><p><code>prefers-contrast: more</code>, or <code>data-contrast="more"</code>: pure black on white (or white on black), 2px borders, 4px focus ring.</p></div>
-    <div class="feature"><h3>Forced colours</h3><p>Under <code>forced-colors: active</code> the tokens map to system colours (<code>Canvas</code>, <code>CanvasText</code>, <code>Highlight</code>…). Selected states use <code>Highlight</code> instead of a background colour that would be discarded.</p></div>
-    <div class="feature"><h3>RTL</h3><p>All spacing and borders use logical properties; direction-aware icons flip with <code>:dir(rtl)</code>; arrow keys reverse in tabs and the calendar. Switch the preview direction in the appearance menu.</p></div>
-  </div>
+  <dl class="ledger">
+    <div><dt>Light and dark</dt><dd><code>prefers-color-scheme</code> works with no setup. Force a scheme on any subtree with <code>data-theme="light"</code> or <code>"dark"</code>; because the tokens use <code>light-dark()</code>, nested themes just work.</dd></div>
+    <div><dt>High contrast</dt><dd><code>prefers-contrast: more</code>, or <code>data-contrast="more"</code>: pure black on white (or white on black), 2px borders, 4px focus ring.</dd></div>
+    <div><dt>Forced colours</dt><dd>Under <code>forced-colors: active</code> the tokens map to system colours (<code>Canvas</code>, <code>CanvasText</code>, <code>Highlight</code>…). Selected states use <code>Highlight</code> instead of a background colour that would be discarded.</dd></div>
+    <div><dt>RTL</dt><dd>All spacing and borders use logical properties; direction-aware icons flip with <code>:dir(rtl)</code>; arrow keys reverse in tabs and the calendar. Switch the preview direction in the appearance menu.</dd></div>
+  </dl>
 
   <h2>Theming guide</h2>
   <p>A brand is the two scales. Create one file, load it after <code>tokens.css</code>, and scope it where you like:</p>
